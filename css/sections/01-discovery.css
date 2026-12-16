@@ -1,0 +1,357 @@
+/* ==========================================================================
+   01 · DISCOVERY (Capítulos 01 a 04: Resumo, Origem, Problema e Pesquisa)
+   ========================================================================== */
+
+/* ---------- 01 Resumo ---------- */
+.tldr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.tldr-card {
+  background: var(--botanika-bg-card);
+  border: 1px solid var(--botanika-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-subtle);
+  transition: transform var(--duration-normal) var(--ease-spring), box-shadow var(--duration-normal);
+}
+
+.tldr-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.tldr-label {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--botanika-rose-dark);
+  margin-bottom: var(--space-sm);
+}
+
+.tldr-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: var(--space-xs);
+}
+
+.stat-row {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  padding: var(--space-xl);
+  background: var(--botanika-green);
+  border-radius: var(--radius-xl);
+  color: var(--botanika-sage);
+}
+
+.stat-row li {
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* ---------- 02 Origem ---------- */
+.quote-reveal {
+  max-width: 900px;
+  margin: 0 auto var(--space-3xl);
+  text-align: center;
+}
+
+.quote-reveal p {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  line-height: 1.3;
+  color: var(--botanika-green);
+  margin: 0 0 var(--space-md);
+}
+
+.quote-reveal .w {
+  opacity: 0.18;
+  transition: opacity 0.5s;
+}
+
+.quote-reveal .w.on {
+  opacity: 1;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.story-card {
+  position: relative;
+  background: var(--botanika-bg-card);
+  border: 1px solid var(--botanika-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  overflow: hidden;
+}
+
+.story-n {
+  position: absolute;
+  right: 18px;
+  top: 8px;
+  font-family: var(--font-hand);
+  font-size: 3.6rem;
+  color: var(--botanika-pink);
+  line-height: 1;
+}
+
+.story-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-xs);
+  position: relative;
+}
+
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.photo-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-spring);
+}
+
+.photo-card:hover img {
+  transform: scale(1.06);
+}
+
+.photo-card figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 36px 16px 14px;
+  background: linear-gradient(transparent, rgba(13, 34, 22, 0.8));
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* ---------- 03 Problema ---------- */
+.pain-list {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 940px;
+}
+
+.pain {
+  background: var(--botanika-bg-card);
+  border: 1px solid var(--botanika-border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.pain[open] {
+  border-color: var(--botanika-rose);
+  box-shadow: var(--shadow-card);
+}
+
+.pain summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  cursor: pointer;
+}
+
+.pain summary::-webkit-details-marker {
+  display: none;
+}
+
+.pain-n {
+  font-family: var(--font-hand);
+  font-size: 1.8rem;
+  color: var(--botanika-rose-dark);
+  line-height: 1;
+}
+
+.pain-t {
+  flex: 1;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--botanika-green);
+}
+
+.chev {
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.pain[open] .chev {
+  transform: rotate(180deg);
+}
+
+.pain-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  padding: 0 var(--space-lg) var(--space-lg);
+}
+
+.pain-body h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--botanika-text-light);
+  margin-bottom: 4px;
+}
+
+.pain-answer {
+  background: var(--botanika-sage-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.pain-answer h4 {
+  color: var(--botanika-green);
+}
+
+/* ---------- 04 Pesquisa ---------- */
+.tabs-people .tablist {
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+
+.tabs-people .tab {
+  padding: 8px 18px 8px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.tabs-people .tab img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.persona {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--space-xl);
+  background: var(--botanika-bg-card);
+  border: 1px solid var(--botanika-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+}
+
+.persona[hidden] {
+  display: none;
+}
+
+.persona-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.persona-body h3 small {
+  display: block;
+  font: 500 0.9rem var(--font-sans);
+  color: var(--botanika-text-muted);
+  margin-top: 4px;
+}
+
+.persona-body blockquote {
+  margin: var(--space-md) 0;
+  padding: var(--space-sm) var(--space-md);
+  border-left: 3px solid var(--botanika-rose);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--botanika-green);
+  background: var(--botanika-blush);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.persona-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.persona-cols h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--botanika-rose-dark);
+  margin-bottom: 6px;
+}
+
+.persona-cols ul {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.persona-cols li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.persona-cols li::before {
+  content: "✿";
+  position: absolute;
+  left: 0;
+  color: var(--botanika-rose);
+  font-size: 0.8rem;
+}
+
+.persona-cols li.gap {
+  color: var(--status-warning);
+}
+
+.persona-cols li.gap::before {
+  content: "!";
+  font-weight: 700;
+  color: var(--status-warning);
+}
+
+.insight {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  background: var(--botanika-green);
+  color: var(--botanika-sage);
+  border-radius: var(--radius-xl);
+  font-size: 1.1rem;
+}
+
+.insight p {
+  margin: 0;
+}

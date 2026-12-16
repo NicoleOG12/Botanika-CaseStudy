@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1E4A31" />
+  <meta name="description" content="Estudo de caso do Botanika: do problema ao app Android. Descoberta, definição, fluxos, design system, protótipo no Figma, telas reais e engenharia. Estudo de caso por Nicole Oliveira Gonçalves. App desenvolvido por Nicole e Stela Montenegro." />
+  <title>botâniKa — Estudo de Caso de Product Design &amp; Android</title>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Botanika Case Study" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="botâniKa — Estudo de Caso de Product Design &amp; Android" />
+  <meta property="og:description" content="Do problema ao app: como Nicole e Stela desenharam e construíram o Botanika, um app Android para identificar, aprender, organizar e cuidar de plantas." />
+  <meta property="og:url" content="https://botanika-landing.vercel.app/" />
+  <meta property="og:image" content="assets/og-image.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Give+You+Glory&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/webp" href="assets/favicon.webp" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/decor.css" />
+
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+  <!-- ======================================================================
+       SPRITE DE ÍCONES
+       Doodles: caminhos extraídos de DoodleIcons.kt (app). UI: traço simples.
+       ====================================================================== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <!-- Doodle icons do app -->
+    <symbol id="d-home" viewBox="0 0 24 24"><path pathLength="1" d="M2.8,11.6 C6,8.6 9,6 12.1,3.4 C15,6 18,8.7 21.2,11.5 M5.4,9.8 C5.3,13 5.5,16.8 5.4,20.2 C9.5,20.6 14.5,20.4 18.6,20.3 C18.5,16.8 18.7,13 18.5,9.8 M10,20.4 C9.9,18.4 10.1,16.2 10,14.6 C11.3,14.4 12.7,14.5 14,14.6 C14.1,16.2 13.9,18.4 14,20.4"/></symbol>
+    <symbol id="d-search" viewBox="0 0 24 24"><path pathLength="1" d="M10.5,3.8 C14.4,3.6 17.4,6.8 17.2,10.6 C17,14.4 13.8,17.3 10,17 C6.2,16.7 3.5,13.6 3.8,9.9 C4.1,6.4 6.9,3.9 10.5,3.8 Z M15.6,15.4 C17.5,17.3 19.4,19.2 21,20.8"/></symbol>
+    <symbol id="d-garden" viewBox="0 0 24 24"><path pathLength="1" d="M12.1,21.4 C11.8,17.6 12.2,13.4 12.4,9.6 M12,16 C7.6,16.2 4.4,13.2 4.2,9 C8.4,8.8 11.6,11.2 12,16 Z M12.4,10.6 C12.4,6.2 15.4,3.2 20,2.8 C20.4,7.2 17.2,10.6 12.4,10.6 Z"/></symbol>
+    <symbol id="d-calendar" viewBox="0 0 24 24"><path pathLength="1" d="M4.6,6.4 C9,6.1 15,6.2 19.4,6.4 C19.6,10.6 19.5,15.4 19.3,19.2 C15,19.5 9,19.4 4.7,19.3 C4.4,15.4 4.5,10.6 4.6,6.4 Z M8.5,3.4 L8.4,8 M15.6,3.4 L15.5,8 M4.6,10.2 C9,10 15,10.1 19.4,10.2 M8.3,13.8 L8.35,13.85 M12,13.8 L12.05,13.85 M15.7,13.8 L15.75,13.85 M8.3,16.6 L8.35,16.65 M12,16.6 L12.05,16.65 M15.7,16.6 L15.75,16.65"/></symbol>
+    <symbol id="d-profile" viewBox="0 0 24 24"><path pathLength="1" d="M12,2.5 C17.3,2.4 21.6,6.6 21.5,12 C21.4,17.4 17.2,21.6 12,21.5 C6.6,21.4 2.4,17.2 2.5,11.9 C2.6,6.7 6.8,2.6 12,2.5 Z M12,6.6 C13.6,6.5 14.7,7.8 14.6,9.4 C14.5,10.9 13.5,12 12,12 C10.5,12 9.4,10.8 9.5,9.3 C9.6,7.8 10.6,6.7 12,6.6 Z M6.4,18.6 C7.2,15.9 9.3,14.8 12,14.8 C14.7,14.8 16.8,15.9 17.6,18.6"/></symbol>
+    <symbol id="d-bell" viewBox="0 0 24 24"><path pathLength="1" d="M12,4 C8.4,4 6.6,6.9 6.6,10.2 C6.6,14 5.6,15.3 4.2,16.8 C7.6,17.4 16.4,17.4 19.8,16.8 C18.4,15.3 17.4,14 17.4,10.2 C17.4,6.9 15.6,4 12,4 Z M10,19.6 C10.8,20.9 13.2,20.9 14,19.6 M12,2.6 L12,4"/></symbol>
+    <symbol id="d-arrow" viewBox="0 0 24 24"><path pathLength="1" d="M3.5,12.2 C8,11.9 14,12.1 20,12 M14,6 C16.4,8.4 18.4,10.4 20.6,12 C18.4,13.8 16.4,15.8 14,18.2"/></symbol>
+    <symbol id="d-drop" viewBox="0 0 24 24"><path pathLength="1" d="M12,2.8 C15,7 18.4,10 18.4,14.2 C18.4,17.9 15.6,20.8 12,20.8 C8.4,20.8 5.6,17.9 5.6,14.2 C5.6,10 9,7 12,2.8 Z M9,14.5 C9.2,16.2 10.2,17.4 11.8,17.8"/></symbol>
+    <symbol id="d-sun" viewBox="0 0 24 24"><path pathLength="1" d="M16.6,12 A4.6,4.6 0 1 1 7.4,12 A4.6,4.6 0 1 1 16.6,12 M19.4,12 L22.8,12 M17.23,17.23 L18.93,18.93 M12,19.4 L12,22.8 M6.77,17.23 L5.07,18.93 M4.6,12 L1.2,12 M6.77,6.77 L5.07,5.07 M12,4.6 L12,1.2 M17.23,6.77 L18.93,5.07"/></symbol>
+    <symbol id="d-camera" viewBox="0 0 24 24"><path pathLength="1" d="M3.2,8.2 C6,8 7.4,7.8 8.2,7.6 C8.9,6.4 9.4,5.2 10,4.6 C11.4,4.4 12.8,4.5 14,4.6 C14.6,5.2 15.1,6.4 15.8,7.6 C16.6,7.8 18,8 20.8,8.2 C21,11.6 20.9,15.4 20.7,19.2 C15.6,19.5 8.4,19.5 3.4,19.2 C3.1,15.4 3.2,11.6 3.2,8.2 Z M12,9.4 C14.2,9.3 16,11 15.9,13.2 C15.8,15.3 14.1,17 12,17 C9.9,17 8.1,15.3 8.2,13.1 C8.3,11 9.9,9.5 12,9.4 Z"/></symbol>
+    <symbol id="d-addplant" viewBox="0 0 24 24"><path pathLength="1" d="M6.4,16.4 C8.6,16.2 11.4,16.3 13.6,16.4 C13.4,18.2 13,19.6 12.6,21 C10.4,21.2 9.6,21.2 7.4,21 C7,19.6 6.6,18.2 6.4,16.4 Z M10,16.4 C9.9,15.2 10.1,14.2 10,13.2 M10,9.2 C8.6,6.8 9.4,5 10,4.6 C10.6,5 11.4,6.8 10,9.2 Z M10,9.2 C7.4,9.4 5.8,8.4 5.4,7.6 C6,6.8 8,6.8 10,9.2 Z M10,9.2 C12.6,9.4 14.2,8.4 14.6,7.6 C14,6.8 12,6.8 10,9.2 Z M19,2.4 L19.1,8.4 M16,5.4 L22,5.5"/></symbol>
+    <symbol id="d-check" viewBox="0 0 24 24"><path pathLength="1" d="M4.6,12.6 C7,14.4 8.6,16.2 10,18.4 C13,13 16.4,8.6 20.2,5.4"/></symbol>
+    <symbol id="d-close" viewBox="0 0 24 24"><path pathLength="1" d="M5.4,5.4 L18.6,18.6 M18.5,5.5 L5.5,18.5"/></symbol>
+    <symbol id="d-thermo" viewBox="0 0 24 24"><path pathLength="1" d="M10,13.6 L10,5.2 C10,4 10.8,3.2 12,3.2 C13.2,3.2 14,4 14,5.2 L14,13.6 C15.4,14.4 16.2,15.6 16.2,17.2 C16.2,19.4 14.4,21 12,21 C9.6,21 7.8,19.4 7.8,17.2 C7.8,15.6 8.6,14.4 10,13.6 Z M12,8 L12,16.6"/></symbol>
+    <symbol id="d-clock" viewBox="0 0 24 24"><path pathLength="1" d="M12,3 C16.8,2.9 21,7 21,12 C21,16.9 16.9,21.1 12,21 C7.1,20.9 2.9,16.9 3,12 C3.1,7 7.1,3.1 12,3 Z M12,7 L12,12.2 L15.6,14.2"/></symbol>
+    <symbol id="d-edit" viewBox="0 0 24 24"><path pathLength="1" d="M4,20 L4.6,15.6 L16.4,3.8 C17.2,3 18.4,3 19.2,3.8 L20.2,4.8 C21,5.6 21,6.8 20.2,7.6 L8.4,19.4 Z M14.6,5.6 L18.4,9.4"/></symbol>
+    <symbol id="d-mail" viewBox="0 0 24 24"><path pathLength="1" d="M3.6,5.8 C9,5.5 15,5.5 20.4,5.8 C20.6,10 20.5,14 20.3,18.2 C15,18.5 9,18.5 3.7,18.2 C3.4,14 3.5,10 3.6,5.8 Z M3.8,6.4 C7,9.4 9.6,12 12,13 C14.4,12 17,9.4 20.2,6.4"/></symbol>
+    <symbol id="d-lock" viewBox="0 0 24 24"><path pathLength="1" d="M5.6,10.6 C9,10.4 15,10.4 18.4,10.6 C18.6,13.6 18.5,17 18.3,20 C15,20.2 9,20.2 5.7,20 C5.5,17 5.4,13.6 5.6,10.6 Z M8,10.6 C7.9,8 8,5.6 12,5.4 C16,5.6 16.1,8 16,10.6 M12,14.4 L12,16.6"/></symbol>
+    <symbol id="d-plus" viewBox="0 0 24 24"><path pathLength="1" d="M12,4.5 L12.1,19.5 M4.5,12 L19.5,12.1"/></symbol>
+    <symbol id="d-bag" viewBox="0 0 24 24"><path pathLength="1" d="M6.6,5.8 C9,5.4 15,5.4 17.4,5.8 C17.8,10 18.4,15.6 18.6,20 C14.4,20.6 9.6,20.6 5.4,20 C5.6,15.6 6.2,10 6.6,5.8 Z M6.6,5.8 C7.6,3.8 9.4,4.6 12,4 C14.6,4.6 16.4,3.8 17.4,5.8 M12,18 C12,15.8 12,13.6 12,11.4 M12,15.2 C10,15.2 8.9,14 8.7,12.4 C10.6,12.4 11.8,13.3 12,15.2 M12,12.8 C12,11.2 13.1,10 15.1,9.8 C15.1,11.5 14,12.6 12,12.8"/></symbol>
+    <symbol id="d-spray" viewBox="0 0 24 24"><path pathLength="1" d="M6,10.6 C8.6,10.4 11.4,10.5 14,10.6 C14.2,13.6 14.1,17.4 14,20.6 C11.4,20.8 8.6,20.7 6,20.6 C5.9,17.4 5.8,13.6 6,10.6 Z M8.2,10.6 L8.1,8 C9.6,7.8 11.4,7.9 12.8,8 L12.9,10.6 M12.8,6.4 C13.6,6.2 14.6,6.2 15.6,6.4 M17.6,5.4 L17.65,5.45 M19.8,4.2 L19.85,4.25 M19.4,7.2 L19.45,7.25 M17.8,8.6 L17.85,8.65 M21,6 L21.05,6.05"/></symbol>
+    <!-- UI -->
+    <symbol id="u-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="u-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="u-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="u-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="u-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="u-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="u-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+    <symbol id="u-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="u-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  </svg>
+
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-fill" id="readingProgressFill"></div>
+  </div>
+
+  <!-- ======================================================================
+       HEADER
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container-editorial header-inner">
+      <a href="#hero" class="brand-group" aria-label="Voltar ao início do estudo de caso">
+        <img src="assets/Logos/logo-verde.png" alt="" class="brand-logo-img" width="44" height="44" />
+        <div class="brand-text-col">
+          <span class="brand-title">botâniKa</span>
+          <span class="brand-subline" id="headerChapter" aria-live="polite">Estudo de caso</span>
+        </div>
+      </a>
+
+      <div class="header-nav-actions">
+        <button class="btn-open-index" id="openIndexBtn" aria-haspopup="dialog" aria-controls="drawerBackdrop">
+          <svg class="ic" aria-hidden="true"><use href="#u-menu"/></svg>
+          <span>Capítulos</span>
+        </button>
+        <a href="https://botanika-landing.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-landing-cta">
+          <span class="btn-full-text">Conheça o app</span>
+          <svg class="ic" aria-hidden="true"><use href="#u-ext"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Trilho lateral de capítulos (desktop) -->
+  <nav class="chapter-rail" id="chapterRail" aria-label="Navegação por capítulos">
+    <a href="#hero" data-target="hero" aria-label="Início"><span>Início</span></a>
+    <a href="#resumo" data-target="resumo" aria-label="01 Resumo"><span>01 · Resumo</span></a>
+    <a href="#origem" data-target="origem" aria-label="02 Origem"><span>02 · Origem</span></a>
+    <a href="#problema" data-target="problema" aria-label="03 Problema"><span>03 · Problema</span></a>
+    <a href="#pesquisa" data-target="pesquisa" aria-label="04 Pesquisa"><span>04 · Pesquisa</span></a>
+    <a href="#definicao" data-target="definicao" aria-label="05 Definição"><span>05 · Definição</span></a>
+    <a href="#arquitetura-info" data-target="arquitetura-info" aria-label="06 Arquitetura da informação"><span>06 · Arquitetura</span></a>
+    <a href="#fluxos" data-target="fluxos" aria-label="07 Fluxos"><span>07 · Fluxos</span></a>
+    <a href="#design-system" data-target="design-system" aria-label="08 Design system"><span>08 · Design system</span></a>
+    <a href="#prototipo" data-target="prototipo" aria-label="09 Protótipo"><span>09 · Protótipo</span></a>
+    <a href="#app" data-target="app" aria-label="10 App real"><span>10 · App real</span></a>
+    <a href="#engenharia" data-target="engenharia" aria-label="11 Engenharia"><span>11 · Engenharia</span></a>
+    <a href="#resultados" data-target="resultados" aria-label="12 Resultados"><span>12 · Resultados</span></a>
+  </nav>
+
+  <!-- ======================================================================
+       DRAWER
+       ====================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-label="Sumário do estudo de caso">
+    <div class="drawer-content-panel">
+      <div class="drawer-header">
+        <h2 class="drawer-heading">Capítulos</h2>
+        <button class="btn-close-drawer" id="closeDrawerBtn" aria-label="Fechar sumário">
+          <svg class="ic" aria-hidden="true"><use href="#d-close"/></svg>
+        </button>
+      </div>
+      <div class="drawer-scroll-body">
+        <div class="drawer-group-title">Descoberta</div>
+        <ul class="drawer-nav-list">
+          <li><a href="#resumo" class="drawer-nav-link"><span class="drawer-link-num">01</span><span>Resumo do projeto</span></a></li>
+          <li><a href="#origem" class="drawer-nav-link"><span class="drawer-link-num">02</span><span>A origem da ideia</span></a></li>
+          <li><a href="#problema" class="drawer-nav-link"><span class="drawer-link-num">03</span><span>O problema e as dores</span></a></li>
+          <li><a href="#pesquisa" class="drawer-nav-link"><span class="drawer-link-num">04</span><span>Personas e benchmarking</span></a></li>
+        </ul>
+        <div class="drawer-group-title">Definição</div>
+        <ul class="drawer-nav-list">
+          <li><a href="#definicao" class="drawer-nav-link"><span class="drawer-link-num">05</span><span>Objetivos, proposta de valor e requisitos</span></a></li>
+          <li><a href="#arquitetura-info" class="drawer-nav-link"><span class="drawer-link-num">06</span><span>Arquitetura da informação</span></a></li>
+          <li><a href="#fluxos" class="drawer-nav-link"><span class="drawer-link-num">07</span><span>Fluxos de usuário</span></a></li>
+        </ul>
+        <div class="drawer-group-title">Design</div>
+        <ul class="drawer-nav-list">
+          <li><a href="#design-system" class="drawer-nav-link"><span class="drawer-link-num">08</span><span>Design system</span></a></li>
+          <li><a href="#prototipo" class="drawer-nav-link"><span class="drawer-link-num">09</span><span>Protótipo no Figma</span></a></li>
+        </ul>
+        <div class="drawer-group-title">Implementação</div>
+        <ul class="drawer-nav-list">
+          <li><a href="#app" class="drawer-nav-link"><span class="drawer-link-num">10</span><span>O app em funcionamento</span></a></li>
+          <li><a href="#engenharia" class="drawer-nav-link"><span class="drawer-link-num">11</span><span>Engenharia Android</span></a></li>
+        </ul>
+        <div class="drawer-group-title">Resultados</div>
+        <ul class="drawer-nav-list">
+          <li><a href="#resultados" class="drawer-nav-link"><span class="drawer-link-num">12</span><span>Aprendizados e próximos passos</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+
+    <!-- ====================================================================
+         HERO
+         ==================================================================== -->
+    <section class="hero" id="hero" data-title="Início">
+      <div class="container-editorial hero-grid">
+        <div class="hero-copy">
+          <div class="kicker-row">
+            <span class="tag tag-sage">Estudo de caso</span>
+            <span class="tag tag-rose">Android · Kotlin · Compose</span>
+          </div>
+
+          <h1 class="hero-title">
+            Cultivando uma relação mais simples e consciente com as plantas<span class="brand-accent">.</span>
+          </h1>
+
+          <p class="hero-rotator-line">
+            Um app para
+            <span class="hero-rotator" id="heroRotator" aria-live="off">
+              <span class="rot-word is-on">identificar</span>
+              <span class="rot-word">aprender</span>
+              <span class="rot-word">organizar</span>
+              <span class="rot-word">cuidar</span>
+            </span>
+            suas plantas.
+          </p>
+
+          <p class="hero-lead">
+            Do problema ao aplicativo: como a gente pesquisou, desenhou e construiu o botâniKa — com atenção especial a quem divide a casa com gatos e cães.
+          </p>
+
+          <dl class="hero-meta">
+            <div><dt>Estudo de caso</dt><dd>Nicole Oliveira Gonçalves</dd></div>
+            <div><dt>Plataforma</dt><dd>Android 7.0+</dd></div>
+            <div><dt>Versão</dt><dd>1.1 · 2026</dd></div>
+          </dl>
+
+          <div class="hero-cta">
+            <a href="#resumo" class="btn btn-primary">Começar a leitura <svg class="ic" aria-hidden="true"><use href="#u-down"/></svg></a>
+            <a href="#prototipo" class="btn btn-ghost">Ir direto ao protótipo</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone phone-hero">
+            <div class="phone-screen">
+              <img src="assets/Telas/home.webp" alt="Tela inicial do botâniKa com saudação, contagem de plantas e próximos cuidados" width="736" height="1566" fetchpriority="high" />
+            </div>
+          </div>
+
+          <div class="float-chip fc-1"><span class="chip-ic chip-water"><svg class="ic ic-doodle"><use href="#d-drop"/></svg></span><span><strong>Hora de regar!</strong><small>1 planta está esperando</small></span></div>
+          <div class="float-chip fc-2"><span class="chip-ic chip-safe"><svg class="ic ic-doodle"><use href="#d-check"/></svg></span><span><strong>Pets</strong><small>Segura para cães e gatos</small></span></div>
+          <div class="float-chip fc-3"><span class="chip-ic chip-sun"><svg class="ic ic-doodle"><use href="#d-sun"/></svg></span><span><strong>Colocar no sol</strong><small>Próximo cuidado</small></span></div>
+        </div>
+      </div>
+      <a href="#resumo" class="scroll-cue" aria-label="Rolar para o resumo"><span></span></a>
+    </section>
+
+    <!-- ====================================================================
+         01 · RESUMO
+         ==================================================================== -->
+    <section class="chapter" id="resumo" data-title="01 · Resumo">
+      <div class="container-editorial">
+        <header class="chapter-head reveal">
+          <span class="eyebrow">Capítulo 01 · Em um minuto</span>
+          <h2>Resumo do projeto</h2>
+          <p class="lead">Se você só tem um minuto: o problema, o que construímos e o que entregamos.</p>
+        </header>
+
+        <div class="tldr-grid">
+          <article class="tldr-card reveal" style="--d:.05s">
+            <span class="tldr-label">Desafio</span>
+            <h3>Cuidar de planta é mais do que regar</h3>
+            <p>Descobrir a espécie, entender luz e rega e saber se ela é segura para os pets exige juntar informação espalhada em vários lugares.</p>
+          </article>
+          <article class="tldr-card reveal" style="--d:.12s">
+            <span class="tldr-label">Solução</span>
+            <h3>Um app que reúne tudo em português</h3>
+            <p>Identifica por foto, mostra uma ficha clara com aviso para pets, guarda o seu jardim e avisa quando é hora de cuidar.</p>
+          </article>
+          <article class="tldr-card reveal" style="--d:.19s">
+            <span class="tldr-label">Resultado</span>
+            <h3>App funcional, versão 1.1</h3>
+            <p>Aplicativo Android nativo, com protótipo de alta fidelidade no Figma e distribuição pela landing page oficial.</p>
+          </article>
+        </div>
+
+        <ul class="stat-row reveal" aria-label="Números do projeto">
+          <li><span class="stat-num" data-count="15">15</span><span class="stat-label">telas no app</span></li>
+          <li><span class="stat-num" data-count="5">5</span><span class="stat-label">abas de navegação</span></li>
+          <li><span class="stat-num" data-count="4">4</span><span class="stat-label">tipos de cuidado</span></li>
+          <li><span class="stat-num" data-count="3">3</span><span class="stat-label">APIs integradas</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02 · ORIGEM
+         ==================================================================== -->
+    <section class="chapter bg-surface" id="origem" data-title="02 · Origem">
+      <div class="container-editorial">
+        <header class="chapter-head reveal">
+          <span class="eyebrow">Capítulo 02 · Contexto</span>
+          <h2>A origem da ideia</h2>
+          <p class="lead">O projeto nasceu de situações do dia a dia e de uma relação afetiva com plantas.</p>
+        </header>
+
+        <figure class="quote-reveal" id="quoteReveal">
+          <blockquote>
+            <p aria-label="Gostamos de plantas, mas percebemos que cuidar delas envolve muito mais do que apenas regar.">“Gostamos de plantas, mas percebemos que cuidar delas envolve muito mais do que apenas regar.”</p>
+          </blockquote>
+          <figcaption class="font-handwriting">— Nicole e Stela, criadoras do botâniKa</figcaption>
+        </figure>
+
+        <div class="story-grid">
+          <article class="story-card reveal">
+            <span class="story-n">01</span>
+            <h3>Dúvidas de todo dia</h3>
+            <p>Que espécie é essa? Quanta luz ela precisa? Por que a folha amarelou? As respostas estavam em fóruns, blogs e vídeos — muitas vezes contraditórias.</p>
+          </article>
+          <article class="story-card reveal" style="--d:.1s">
+            <span class="story-n">02</span>
+            <h3>Gatos em casa</h3>
+            <p>Jiboia, lírio-da-paz e espada-de-são-jorge são comuns e podem ser tóxicas para gatos. Faltava um aviso claro, na hora da escolha.</p>
+          </article>
+          <article class="story-card reveal" style="--d:.2s">
+            <span class="story-n">03</span>
+            <h3>Quem já cultiva</h3>
+            <p>Familiares apaixonados por jardinagem precisavam de um lugar simples para centralizar cuidados e lembrar das datas.</p>
+          </article>
+        </div>
+
+        <div class="photo-strip">
+          <figure class="photo-card reveal">
+            <img src="assets/Photos/urban-jungle-apartment.jpg" alt="Apartamento com várias plantas" loading="lazy" width="1200" height="799" />
+            <figcaption>Apartamento e pouca luz</figcaption>
+          </figure>
+          <figure class="photo-card reveal" style="--d:.08s">
+            <img src="assets/Photos/cat-and-plants.jpg" alt="Gato perto de folhagens" loading="lazy" width="800" height="550" />
+            <figcaption>Pets e plantas no mesmo ambiente</figcaption>
+          </figure>
+          <figure class="photo-card reveal" style="--d:.16s">
+            <img src="assets/Photos/garden-family.jpg" alt="Jardinagem em família" loading="lazy" width="1200" height="800" />
+            <figcaption>Jardinagem herdada em família</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03 · PROBLEMA
+         ==================================================================== -->
+    <section class="chapter" id="problema" data-title="03 · Problema">
+      <div class="container-editorial">
+        <header class="chapter-head reveal">
+          <span class="eyebrow">Capítulo 03 · Mapeamento de dores</span>
+          <h2>O problema que motivou o projeto</h2>
+          <p class="lead">Cinco barreiras que geram frustração no cultivo amador. Abra cada uma para ver como o app responde.</p>
+        </header>
+
+        <div class="pain-list">
+          <details class="pain reveal" name="dor" open>
+            <summary><span class="pain-n">01</span><span class="pain-t">Não sei que planta é essa</span><svg class="ic chev" aria-hidden="true"><use href="#u-down"/></svg></summary>
+            <div class="pain-body">
+              <div><h4>A dor</h4><p>Reconhecer espécie só pela aparência é difícil sem formação botânica, e sem o nome fica impossível buscar o cuidado certo.</p></div>
+              <div class="pain-answer"><h4>Como o app responde</h4><p>Câmera (ou galeria) dentro da busca do Explorar. A foto vai para o PlantNet e o app lista as espécies mais prováveis.</p><a href="#fluxos" class="text-link">Ver o fluxo de identificação</a></div>
+            </div>
+          </details>
+
+          <details class="pain reveal" name="dor">
+            <summary><span class="pain-n">02</span><span class="pain-t">Informação espalhada</span><svg class="ic chev" aria-hidden="true"><use href="#u-down"/></svg></summary>
+            <div class="pain-body">
+              <div><h4>A dor</h4><p>Rega, luz e solo de uma mesma espécie ficam em fóruns, blogs e livros diferentes.</p></div>
+              <div class="pain-answer"><h4>Como o app responde</h4><p>Ficha única em português com Luz, Rega, Temperatura, Dificuldade, Pets e um texto “Sobre”.</p><a href="#app" class="text-link">Ver a ficha da espécie</a></div>
+            </div>
+          </details>
+
+          <details class="pain reveal" name="dor">
+            <summary><span class="pain-n">03</span><span class="pain-t">Incerteza sobre os cuidados</span><svg class="ic chev" aria-hidden="true"><use href="#u-down"/></svg></summary>
+            <div class="pain-body">
+              <div><h4>A dor</h4><p>Dúvida sobre frequência de rega, sol e adubo leva à perda de mudas.</p></div>
+              <div class="pain-answer"><h4>Como o app responde</h4><p>Quatro tipos de cuidado (regar, sol, defensivo e adubo), cada um com cor e ícone próprios, e próxima rega calculada ao cadastrar a planta.</p><a href="#design-system" class="text-link">Ver o design system</a></div>
+            </div>
+          </details>
+
+          <details class="pain reveal" name="dor">
+            <summary><span class="pain-n">04</span><span class="pain-t">Risco para gatos e cães</span><svg class="ic chev" aria-hidden="true"><use href="#u-down"/></svg></summary>
+            <div class="pain-body">
+              <div><h4>A dor</h4><p>Sem alerta visível de toxicidade, uma planta bonita pode colocar o pet em risco.</p></div>
+              <div class="pain-answer"><h4>Como o app responde</h4><p>A ficha traz o item “Pets” com resposta direta: <em>Segura para cães e gatos</em> ou <em>Tóxica para cães e gatos</em>.</p><a href="#design-system" class="text-link">Ver os chips de pets</a></div>
+            </div>
+          </details>
+
+          <details class="pain reveal" name="dor">
+            <summary><span class="pain-n">05</span><span class="pain-t">Rotina que escapa</span><svg class="ic chev" aria-hidden="true"><use href="#u-down"/></svg></summary>
+            <div class="pain-body">
+              <div><h4>A dor</h4><p>Esquecer a última rega ou regar em excesso é um erro comum de quem está começando.</p></div>
+              <div class="pain-answer"><h4>Como o app responde</h4><p>Calendário de rotina, avisos com repetição e notificação no horário marcado, que funcionam mesmo sem internet.</p><a href="#fluxos" class="text-link">Ver o fluxo de lembretes</a></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 · PESQUISA
+         ==================================================================== -->
+    <section class="chapter bg-surface" id="pesquisa" data-title="04 · Pesquisa">
+      <div class="container-editorial">
+        <header class="chapter-head reveal">
+          <span class="eyebrow">Capítulo 04 · Quem usa e o que já existe</span>
+          <h2>Personas e benchmarking</h2>
+          <p class="lead">Quatro perfis para guiar decisões e uma olhada no que o mercado já oferece.</p>
+        </header>
+
+        <div class="tabs tabs-people reveal" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Personas do projeto">
+            <button class="tab" role="tab" id="tab-p1" aria-controls="panel-p1" aria-selected="true"><img src="assets/Personas/Mariana Silva.jpeg" alt="" width="44" height="44" loading="lazy" /><span>Mariana<small>Iniciante</small></span></button>
+            <button class="tab" role="tab" id="tab-p2" aria-controls="panel-p2" aria-selected="false" tabindex="-1"><img src="assets/Personas/Helena e Cralos.jpeg" alt="" width="44" height="44" loading="lazy" /><span>Helena &amp; Carlos<small>Experientes</small></span></button>
+            <button class="tab" role="tab" id="tab-p3" aria-controls="panel-p3" aria-selected="false" tabindex="-1"><img src="assets/Personas/Beatriz Rocha.jpeg" alt="" width="44" height="44" loading="lazy" /><span>Beatriz<small>Curiosa</small></span></button>
+            <button class="tab" role="tab" id="tab-p4" aria-controls="panel-p4" aria-selected="false" tabindex="-1"><img src="assets/Personas/Lucas.jpeg" alt="" width="44" height="44" loading="lazy" /><span>Lucas<small>Tutor de pets</small></span></button>
+          </div>
+
+          <div class="tabpanel persona" role="tabpanel" id="panel-p1" aria-labelledby="tab-p1">
+            <img class="persona-photo" src="assets/Personas/Mariana Silva.jpeg" alt="Retrato ilustrativo de Mariana" width="600" height="750" loading="lazy" />
+            <div class="persona-body">
+              <h3>Mariana Silva <small>27 anos · apartamento</small></h3>
+              <blockquote>“Ganhei duas suculentas e uma jiboia, mas tenho medo de regar demais e matá-las.”</blockquote>
+              <div class="persona-cols">
+                <div><h4>Quer</h4><ul><li>Lembretes simples nos dias de rega</li><li>Saber se a planta aguenta o quarto com pouca luz</li><li>Entender os cuidados sem termos técnicos</li></ul></div>
+                <div><h4>No app</h4><ul><li>Rotina com avisos e repetição</li><li>Ficha com Luz e Rega em linguagem direta</li></ul></div>
+              </div>
+              <span class="tag tag-sage">Familiaridade com plantas: iniciante</span>
+            </div>
+          </div>
+
+          <div class="tabpanel persona" role="tabpanel" id="panel-p2" aria-labelledby="tab-p2" hidden>
+            <img class="persona-photo" src="assets/Personas/Helena e Cralos.jpeg" alt="Retrato ilustrativo de Helena e Carlos" width="600" height="900" loading="lazy" />
+            <div class="persona-body">
+              <h3>Dona Helena &amp; Tio Carlos <small>jardineiros familiares</small></h3>
+              <blockquote>“Cuidamos de dezenas de vasos no quintal e precisamos de ajuda rápida para tratar fungos e podas.”</blockquote>
+              <div class="persona-cols">
+                <div><h4>Querem</h4><ul><li>Soluções para folhagens doentes</li><li>Histórico de adubação e manutenção</li><li>Orientações reunidas em um só lugar</li></ul></div>
+                <div><h4>No app</h4><ul><li>Meu Jardim com todos os vasos e locais</li><li>Avisos de adubo e defensivo</li></ul></div>
+              </div>
+              <span class="tag tag-sage">Familiaridade com plantas: experiente</span>
+            </div>
+          </div>
+
+          <div class="tabpanel persona" role="tabpanel" id="panel-p3" aria-labelledby="tab-p3" hidden>
+            <img class="persona-photo" src="assets/Personas/Beatriz Rocha.jpeg" alt="Retrato ilustrativo de Beatriz" width="600" height="899" loading="lazy" />
+            <div class="persona-body">
+              <h3>Beatriz Rocha <small>29 anos · curiosa</small></h3>
+              <blockquote>“Sempre que vejo uma folha bonita na rua ou no viveiro, quero saber o nome e as características.”</blockquote>
+              <div class="persona-cols">
+                <div><h4>Quer</h4><ul><li>Identificar pela câmera, na hora</li><li>Fichas em português e confiáveis</li><li>Guardar as espécies que gostou</li></ul></div>
+                <div><h4>No app</h4><ul><li>Câmera e galeria no Explorar</li><li>Resultado com “Ver ficha” e “Adicionar ao jardim”</li></ul></div>
+              </div>
+              <span class="tag tag-sage">Familiaridade com plantas: intermediária</span>
+            </div>
+          </div>
+
+          <div class="tabpanel persona" role="tabpanel" id="panel-p4" aria-labelledby="tab-p4" hidden>
+            <img class="persona-photo" src="assets/Personas/Lucas.jpeg" alt="Retrato ilustrativo de Lucas" width="600" height="873" loading="lazy" />
+            <div class="persona-body">
+              <h3>Lucas <small>31 anos · tutor de gatos</small></h3>
+              <blockquote>“Temos gatinhos em casa e não posso correr o risco de ter uma planta tóxica ao alcance deles.”</blockquote>
+              <div class="persona-cols">
+                <div><h4>Quer</h4><ul><li>Saber na hora se a planta é segura</li><li>Ver o aviso em destaque na ficha</li><li>Filtrar o catálogo só por plantas seguras</li></ul></div>
+                <div><h4>No app</h4><ul><li>Item “Pets” na ficha da espécie</li><li class="gap">Filtro por segurança ainda não existe — está no roadmap</li></ul></div>
+              </div>
+              <span class="tag tag-rose">Preocupação com toxicidade: crítica</span>
+            </div>
+          </div>
+        </div>
+        <p class="note">As personas são arquétipos construídos a partir de situações reais do nosso entorno, não de uma pesquisa quantitativa. Os retratos são ilustrativos.</p>
+
+        <h3 class="sub-h reveal">Benchmarking</h3>
+        <p class="lead lead-sm reveal">Comparamos apps populares de identificação e cuidado de plantas para achar o espaço que faltava.</p>
+
+        <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Tabela comparativa de apps (role para o lado em telas pequenas)">
+          <table class="bench">
+            <thead>
+              <tr>
+                <th scope="col">Critério</th>
+                <th scope="col"><span class="bench-app"><img src="assets/Apps/planta.jpg" alt="" width="28" height="28" loading="lazy" />Planta</span></th>
+                <th scope="col"><span class="bench-app"><img src="assets/Apps/picturethis.jpg" alt="" width="28" height="28" loading="lazy" />PictureThis</span></th>
+                <th scope="col"><span class="bench-app"><img src="assets/Apps/greg.jpg" alt="" width="28" height="28" loading="lazy" />Greg</span></th>
+                <th scope="col" class="col-us"><span class="bench-app"><img src="assets/Apps/botanika-app.png" alt="" width="28" height="28" loading="lazy" />botâniKa</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Identificação por foto</th><td>Paga</td><td>Paga, com paywall</td><td>Parcial</td><td class="col-us"><strong>Gratuita (PlantNet)</strong></td></tr>
+              <tr><th scope="row">Aviso de toxicidade para pets</th><td>Secundário</td><td>Pouco visível</td><td>Sem destaque</td><td class="col-us"><strong>Item fixo na ficha</strong></td></tr>
+              <tr><th scope="row">Conteúdo em português</th><td>Parcial</td><td>Sim</td><td>Só inglês</td><td class="col-us"><strong>Sim (tradução DeepL)</strong></td></tr>
+              <tr><th scope="row">Acesso</th><td>Assinatura</td><td>Assinatura</td><td>Freemium</td><td class="col-us"><strong>Gratuito</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Comparativo qualitativo feito na fase de pesquisa. Planos e recursos dos concorrentes mudam com frequência.</p>
+
+        <div class="insight reveal">
+          <span class="tag tag-rose">Oportunidade</span>
+          <p>Toxicidade para pets visível, conteúdo em português e identificação sem paywall — juntos, em um app leve e acolhedor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05 · DEFINIÇÃO
+         ==================================================================== -->
+    <section class="chapter" id="definicao" data-title="05 · Definição">
+      <div class="container-editorial">
+        <header class="chapter-head reveal">
+          <span class="eyebrow">Capítulo 05 · O que vamos construir</span>
+          <h2>Objetivos, proposta de valor e requisitos</h2>
+          <p class="lead">Da pesquisa para a definição: quatro pilares que organizam o produto e os requisitos que saem deles.</p>
+        </header>
+
+        <div class="goal-banner reveal">
+          <span class="tag tag-sage">Objetivo geral</span>
+          <p>Facilitar a identificação, a organização e a manutenção de plantas, reunindo dados botânicos e ferramentas práticas para um cuidado diário consciente.</p>
+        </div>
+
+        <h3 class="sub-h reveal">Os quatro pilares</h3>
+        <div class="tabs tabs-side reveal" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Pilares da proposta de valor" aria-orientation="vertical">
+            <button class="tab" role="tab" id="tab-v1" aria-controls="panel-v1" aria-selected="true"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-camera"/></svg><span>1 · Identificar</span></button>
+            <button class="tab" role="tab" id="tab-v2" aria-controls="panel-v2" aria-selected="false" tabindex="-1"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-search"/></svg><span>2 · Aprender</span></button>
+            <button class="tab" role="tab" id="tab-v3" aria-controls="panel-v3" aria-selected="false" tabindex="-1"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-garden"/></svg><span>3 · Organizar</span></button>
+            <button class="tab" role="tab" id="tab-v4" aria-controls="panel-v4" aria-selected="false" tabindex="-1"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-calendar"/></svg><span>4 · Cuidar</span></button>
+          </div>
+          <div class="tabpanel pillar" role="tabpanel" id="panel-v1" aria-labelledby="tab-v1">
+            <h4>Reconhecer a planta em segundos</h4>
+            <p>Resolve a dor 01. A pessoa fotografa e o app sugere as espécies mais prováveis.</p>
+            <ul class="check-list"><li>Câmera com flash e troca de lente, ou foto da galeria</li><li>Reconhecimento pela API PlantNet</li><li>Mensagens claras para falta de rede, limite de uso e foto inválida</li></ul>
+          </div>
+          <div class="tabpanel pillar" role="tabpanel" id="panel-v2" aria-labelledby="tab-v2" hidden>
+            <h4>Entender a planta sem esforço</h4>
+            <p>Resolve as dores 02 e 04. Uma ficha só, em português, com o aviso de pets sempre visível.</p>
+            <ul class="check-list"><li>Luz, Rega, Temperatura, Dificuldade e Pets</li><li>Catálogo com busca e filtros (Todos, Interior, Sol)</li><li>Dados da Perenual traduzidos pela DeepL</li></ul>
+          </div>
+          <div class="tabpanel pillar" role="tabpanel" id="panel-v3" aria-labelledby="tab-v3" hidden>
+            <h4>Ter o jardim todo num lugar</h4>
+            <p>Dá controle sobre o que existe em casa e como cada planta está.</p>
+            <ul class="check-list"><li>Cadastro com foto, nome e local (sala, quarto, varanda…)</li><li>Última rega, próxima rega e anotações</li><li>Cartões com data da próxima rega</li></ul>
+          </div>
+          <div class="tabpanel pillar" role="tabpanel" id="panel-v4" aria-labelledby="tab-v4" hidden>
+            <h4>Transformar cuidado em hábito</h4>
+            <p>Resolve as dores 03 e 05. Pequenos rituais, no horário certo.</p>
+            <ul class="check-list"><li>Avisos de regar, sol, defensivo e adubo</li><li>Repetição: diária, semanal, a cada 15 dias ou mensal</li><li>Notificação local, mesmo sem internet</li></ul>
+          </div>
+        </div>
+
+        <h3 class="sub-h reveal">Requisitos</h3>
+        <div class="tabs tabs-top reveal" data-tabs>
+          <div class="tablist tablist-pills" role="tablist" aria-label="Requisitos">
+            <button class="tab" role="tab" id="tab-rf" aria-controls="panel-rf" aria-selected="true"><span>Funcionais</span></button>
+            <button class="tab" role="tab" id="tab-rnf" aria-controls="panel-rnf" aria-selected="false" tabindex="-1"><span>Não funcionais</span></button>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-rf" aria-labelledby="tab-rf">
+            <ul class="req-grid">
+              <li><b>RF01</b><span><strong>Conta.</strong> Cadastro e login por e-mail e senha (Firebase Auth), com opção de lembrar o e-mail.</span></li>
+              <li><b>RF02</b><span><strong>Meu Jardim.</strong> Adicionar por catálogo, câmera, galeria ou manualmente; remover plantas. Salvo por usuário no Firestore.</span></li>
+              <li><b>RF03</b><span><strong>Identificação.</strong> Foto pela câmera ou galeria, enviada ao PlantNet, com lista de espécies prováveis.</span></li>
+              <li><b>RF04</b><span><strong>Catálogo.</strong> Busca de espécies e fichas a partir da Perenual, com filtros Todos, Interior e Sol.</span></li>
+              <li><b>RF05</b><span><strong>Tradução.</strong> Nomes e detalhes traduzidos para português pela DeepL.</span></li>
+              <li><b>RF06</b><span><strong>Lembretes.</strong> Criar, editar e excluir avisos com tipo, data, hora, repetição e notificação.</span></li>
+              <li><b>RF07</b><span><strong>Perfil.</strong> Editar nome, ver nível e estatísticas do jardim e sair da conta.</span></li>
+            </ul>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-rnf" aria-labelledby="tab-rnf" hidden>
+            <ul class="req-grid">
+              <li><b>RNF01</b><span><strong>Compatibilidade.</strong> Android 7.0 ou superior (minSdk 24), compilado e direcionado ao SDK 35.</span></li>
+              <li><b>RNF02</b><span><strong>Interface.</strong> Jetpack Compose com Material 3 e ícones doodle próprios.</span></li>
+              <li><b>RNF03</b><span><strong>Lembretes sem internet.</strong> Persistência em Room e alarme agendado no sistema, com alternativa quando o alarme exato não é permitido.</span></li>
+              <li><b>RNF04</b><span><strong>Permissões com contexto.</strong> Câmera pedida com explicação na própria tela; notificações pedidas ao abrir o app.</span></li>
+              <li><b>RNF05</b><span><strong>Falhas tratadas.</strong> Erros do PlantNet (sem rede, chave inválida, limite excedido, foto inválida) viram mensagens compreensíveis.</span></li>
+              <li><b>RNF06</b><span><strong>Atualização.</strong> Aviso dentro do app quando há versão nova.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06 · ARQUITETURA DA INFORMAÇÃO
+         ==================================================================== -->
+    <section class="chapter bg-surface" id="arquitetura-info" data-title="06 · Arquitetura da informação">
+      <div class="container-editorial">
+        <header class="chapter-head reveal">
+          <span class="eyebrow">Capítulo 06 · Estrutura de navegação</span>
+          <h2>Arquitetura da informação</h2>
+          <p class="lead">Cinco abas na barra inferior. A câmera não é uma aba: ela vive dentro da busca do Explorar. Toque em uma aba para ver o que há dentro.</p>
+        </header>
+
+        <ol class="entry-path reveal" aria-label="Caminho de entrada">
+          <li>Splash</li><li>Boas-vindas</li><li>Login ou Cadastro</li><li class="is-end">Home</li>
+        </ol>
+
+        <div class="tabs tabs-sitemap reveal" data-tabs>
+          <div class="tablist tablist-nav" role="tablist" aria-label="Abas do app">
+            <button class="tab" role="tab" id="tab-s1" aria-controls="panel-s1" aria-selected="true"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-home"/></svg><span>Home</span></button>
+            <button class="tab" role="tab" id="tab-s2" aria-controls="panel-s2" aria-selected="false" tabindex="-1"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-search"/></svg><span>Explorar</span></button>
+            <button class="tab" role="tab" id="tab-s3" aria-controls="panel-s3" aria-selected="false" tabindex="-1"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-garden"/></svg><span>Meu Jardim</span></button>
+            <button class="tab" role="tab" id="tab-s4" aria-controls="panel-s4" aria-selected="false" tabindex="-1"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-calendar"/></svg><span>Rotina</span></button>
+            <button class="tab" role="tab" id="tab-s5" aria-controls="panel-s5" aria-selected="false" tabindex="-1"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-profile"/></svg><span>Perfil</span></button>
+          </div>
+
+          <div class="tabpanel sitemap" role="tabpanel" id="panel-s1" aria-labelledby="tab-s1">
+            <p class="sitemap-role">Resumo do dia e atalhos.</p>
+            <ul class="sitemap-tree">
+              <li>Saudação com o nome da pessoa</li>
+              <li>Cartão “Suas plantas” com a contagem <span class="go">→ Meu Jardim</span></li>
+              <li>Banner “Hora de regar!” quando há plantas com sede</li>
+              <li>Próximos cuidados <span class="go">ver todos → Rotina</span></li>
+            </ul>
+          </div>
+          <div class="tabpanel sitemap" role="tabpanel" id="panel-s2" aria-labelledby="tab-s2" hidden>
+            <p class="sitemap-role">Descobrir espécies, por texto ou por foto.</p>
+            <ul class="sitemap-tree">
+              <li>Busca por texto</li>
+              <li>Ícone de câmera <span class="go">→ Câmera → Resultado da foto</span></li>
+              <li>Filtros: Todos, Plantas de Interior, Plantas de Sol</li>
+              <li>Cartões de espécie <span class="go">→ Ficha da espécie</span></li>
+            </ul>
+          </div>
+          <div class="tabpanel sitemap" role="tabpanel" id="panel-s3" aria-labelledby="tab-s3" hidden>
+            <p class="sitemap-role">As plantas de quem usa o app.</p>
+            <ul class="sitemap-tree">
+              <li>Busca dentro do jardim</li>
+              <li>Botão de adicionar <span class="go">→ Adicionar planta: Catálogo · Câmera · Galeria · Manual → Formulário</span></li>
+              <li>Cartão da planta <span class="go">→ Ficha: marcar como regada, criar aviso, remover</span></li>
+            </ul>
+          </div>
+          <div class="tabpanel sitemap" role="tabpanel" id="panel-s4" aria-labelledby="tab-s4" hidden>
+            <p class="sitemap-role">O que fazer em cada dia.</p>
+            <ul class="sitemap-tree">
+              <li>Calendário mensal com seleção de dia</li>
+              <li>Lista “Cuidados de” do dia escolhido</li>
+              <li>Novo aviso <span class="go">→ Formulário de aviso</span></li>
+              <li>Tocar em um aviso <span class="go">→ Editar ou excluir</span></li>
+            </ul>
+          </div>
+          <div class="tabpanel sitemap" role="tabpanel" id="panel-s5" aria-labelledby="tab-s5" hidden>
+            <p class="sitemap-role">Conta e progresso.</p>
+            <ul class="sitemap-tree">
+              <li>Nome e “cuidando de plantas desde…”</li>
+              <li>Nível do jardim: Semente, Broto, Jardineira, Botânica, Mestra do Jardim</li>
+              <li>Estatísticas: Plantas, Avisos, Com sede</li>
+              <li>Editar nome · Sair da conta</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07 · FLUXOS
+         ==================================================================== -->
+    <section class="chapter" id="fluxos" data-title="07 · Fluxos">
+      <div class="container-editorial">
+        <header class="chapter-head reveal">
+          <span class="eyebrow">Capítulo 07 · Jornadas</span>
+          <h2>Fluxos de usuário</h2>
+          <p class="lead">Os três caminhos mais importantes do app, passo a passo. Escolha um fluxo e avance pelas etapas.</p>
+        </header>
+
+        <div class="tabs tabs-top reveal" data-tabs>
+          <div class="tablist tablist-pills" role="tablist" aria-label="Fluxos">
+            <button class="tab" role="tab" id="tab-f1" aria-controls="panel-f1" aria-selected="true"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-camera"/></svg><span>Identificar uma planta</span></button>
+            <button class="tab" role="tab" id="tab-f2" aria-controls="panel-f2" aria-selected="false" tabindex="-1"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-addplant"/></svg><span>Adicionar ao jardim</span></button>
+            <button class="tab" role="tab" id="tab-f3" aria-controls="panel-f3" aria-selected="false" tabindex="-1"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-bell"/></svg><span>Criar um lembrete</span></button>
+          </div>
+
+          <!-- Fluxo 1 -->
+          <div class="tabpanel" role="tabpanel" id="panel-f1" aria-labelledby="tab-f1">
+            <div class="stepper" data-stepper>
+              <ol class="steps">
+                <li class="active"><button type="button" class="step-btn"><span class="step-n">1</span><span>Abrir a câmera</span></button><div class="step-detail"><p><strong>Em Explorar</strong>, a pessoa toca no ícone de câmera dentro da barra de busca.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">2</span><span>Permitir o acesso</span></button><div class="step-detail"><p>Se ainda não há permissão, a tela explica o motivo (“Precisamos da sua câmera”) antes de pedir.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">3</span><span>Fotografar</span></button><div class="step-detail"><p>Tirar foto, virar a câmera, ligar o flash — ou <strong>escolher uma foto da galeria</strong>.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">4</span><span>Analisar</span></button><div class="step-detail"><p>A foto é enviada ao PlantNet enquanto o app mostra o estado de análise. Se falhar, a mensagem diz o que aconteceu: sem rede, limite excedido ou foto inválida.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">5</span><span>Escolher a espécie</span></button><div class="step-detail"><p>O app lista as espécies prováveis. Em cada uma: <strong>Ver ficha</strong> ou <strong>Adicionar ao jardim</strong>.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">6</span><span>Ler a ficha</span></button><div class="step-detail"><p>Os dados vêm da Perenual e são traduzidos pela DeepL. A ficha destaca Luz, Rega, Temperatura, Dificuldade e Pets.</p></div></li>
+              </ol>
+              <div class="stepper-nav"><button type="button" class="btn btn-ghost btn-sm" data-step="prev"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg>Anterior</button><span class="step-count" aria-live="polite">Etapa 1 de 6</span><button type="button" class="btn btn-primary btn-sm" data-step="next">Próxima<svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></button></div>
+            </div>
+          </div>
+
+          <!-- Fluxo 2 -->
+          <div class="tabpanel" role="tabpanel" id="panel-f2" aria-labelledby="tab-f2" hidden>
+            <div class="stepper" data-stepper>
+              <ol class="steps">
+                <li class="active"><button type="button" class="step-btn"><span class="step-n">1</span><span>Começar</span></button><div class="step-detail"><p>Pelo botão de adicionar em <strong>Meu Jardim</strong> ou por “Adicionar ao meu jardim” na ficha de uma espécie.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">2</span><span>Escolher a origem</span></button><div class="step-detail"><p>Quatro caminhos: <strong>Catálogo</strong>, <strong>Câmera</strong>, <strong>Galeria</strong> ou <strong>Manual</strong>.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">3</span><span>Personalizar</span></button><div class="step-detail"><p>No formulário “Nova planta”: foto, nome (“Ex.: Minha monstera”), onde ela fica — Sala, Quarto, Cozinha, Varanda, Jardim ou Escritório — e anotações opcionais.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">4</span><span>Definir a rega</span></button><div class="step-detail"><p>Frequência e última rega. O formulário já mostra a <strong>próxima rega</strong> calculada.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">5</span><span>Salvar</span></button><div class="step-detail"><p>“Salvar no meu jardim” grava a planta na conta da pessoa (Firestore). O cartão aparece em Meu Jardim com “Regar em: data”.</p></div></li>
+              </ol>
+              <div class="stepper-nav"><button type="button" class="btn btn-ghost btn-sm" data-step="prev"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg>Anterior</button><span class="step-count" aria-live="polite">Etapa 1 de 5</span><button type="button" class="btn btn-primary btn-sm" data-step="next">Próxima<svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></button></div>
+            </div>
+          </div>
+
+          <!-- Fluxo 3 -->
+          <div class="tabpanel" role="tabpanel" id="panel-f3" aria-labelledby="tab-f3" hidden>
+            <div class="stepper" data-stepper>
+              <ol class="steps">
+                <li class="active"><button type="button" class="step-btn"><span class="step-n">1</span><span>Novo aviso</span></button><div class="step-detail"><p>Em <strong>Rotina</strong>, botão “Novo aviso” — ou direto da ficha de uma planta do jardim.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">2</span><span>Preencher</span></button><div class="step-detail"><p>Planta, tipo de cuidado (regar, sol, defensivo, adubo), data, hora, repetição e observação opcional. Sem plantas no jardim, o app oferece adicionar uma.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">3</span><span>Validar</span></button><div class="step-detail"><p>O app exige uma planta e uma data e hora no futuro (“A data e hora do aviso devem ser no futuro”).</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">4</span><span>Guardar e agendar</span></button><div class="step-detail"><p>O aviso é salvo no banco local (Room) e um alarme é agendado no sistema. Se o Android não permitir alarme exato, o app usa um alarme de relógio, que dispara na hora mesmo em modo de economia.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">5</span><span>Receber a notificação</span></button><div class="step-detail"><p>No horário marcado chega: “Hora de cuidar de <em>planta</em> (<em>tipo</em>)”. Funciona sem internet.</p></div></li>
+                <li><button type="button" class="step-btn"><span class="step-n">6</span><span>Acompanhar</span></button><div class="step-detail"><p>O aviso aparece em “Próximos cuidados” na Home e no calendário da Rotina, e pode ser dispensado pelo ×.</p></div></li>
+              </ol>
+              <div class="stepper-nav"><button type="button" class="btn btn-ghost btn-sm" data-step="prev"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg>Anterior</button><span class="step-count" aria-live="polite">Etapa 1 de 6</span><button type="button" class="btn btn-primary btn-sm" data-step="next">Próxima<svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         08 · DESIGN SYSTEM
+         ==================================================================== -->
+    <section class="chapter bg-surface" id="design-system" data-title="08 · Design system">
+      <div class="container-editorial">
+        <header class="chapter-head reveal">
+          <span class="eyebrow">Capítulo 08 · Identidade visual</span>
+          <h2>Design system</h2>
+          <p class="lead">Verde floresta, rosa botânico e traços feitos à mão: um visual acolhedor, sem cara de manual técnico.</p>
+        </header>
+
+        <div class="logo-pair reveal">
+          <div class="logo-card"><img src="assets/Logos/logo-verde.png" alt="Logo botâniKa em verde" width="120" height="120" loading="lazy" /><span class="wordmark">botâniKa</span><small>Fundo claro</small></div>
+          <div class="logo-card dark"><img src="assets/Logos/logo-rosa.png" alt="Logo botâniKa em rosa" width="120" height="120" loading="lazy" /><span class="wordmark">botâniKa</span><small>Fundo escuro</small></div>
+        </div>
+
+        <h3 class="sub-h reveal">Cores <small>toque para copiar</small></h3>
+        <ul class="swatches reveal">
+          <li><button type="button" class="swatch" data-hex="#1E4A31" style="--c:#1E4A31"><span class="swatch-chip"></span><strong>Verde floresta</strong><code>#1E4A31</code><small>BotanikaGreen · textos e botões</small></button></li>
+          <li><button type="button" class="swatch" data-hex="#EA8AB2" style="--c:#EA8AB2"><span class="swatch-chip"></span><strong>Rosa botânico</strong><code>#EA8AB2</code><small>BotanikaRose · destaques</small></button></li>
+          <li><button type="button" class="swatch" data-hex="#FFCACF" style="--c:#FFCACF"><span class="swatch-chip"></span><strong>Rosa claro</strong><code>#FFCACF</code><small>BotanikaPink · boas-vindas</small></button></li>
+          <li><button type="button" class="swatch" data-hex="#E4EDE6" style="--c:#E4EDE6"><span class="swatch-chip"></span><strong>Verde sálvia</strong><code>#E4EDE6</code><small>BotanikaSage · item ativo</small></button></li>
+          <li><button type="button" class="swatch" data-hex="#FFF8F6" style="--c:#FFF8F6"><span class="swatch-chip"></span><strong>Fundo</strong><code>#FFF8F6</code><small>BotanikaBackground</small></button></li>
+          <li><button type="button" class="swatch" data-hex="#FFEDEF" style="--c:#FFEDEF"><span class="swatch-chip"></span><strong>Blush</strong><code>#FFEDEF</code><small>BotanikaBlush</small></button></li>
+          <li><button type="button" class="swatch" data-hex="#5F7A68" style="--c:#5F7A68"><span class="swatch-chip"></span><strong>Verde acinzentado</strong><code>#5F7A68</code><small>BotanikaMuted · textos de apoio</small></button></li>
+          <li><button type="button" class="swatch" data-hex="#F1DADF" style="--c:#F1DADF"><span class="swatch-chip"></span><strong>Contorno</strong><code>#F1DADF</code><small>BotanikaOutline · bordas</small></button></li>
+        </ul>
+
+        <h3 class="sub-h reveal">Cor que comunica <small>cada cuidado tem a sua</small></h3>
+        <ul class="care-row reveal">
+          <li class="care care-water"><span><svg class="ic ic-doodle"><use href="#d-drop"/></svg></span><strong>Regar</strong><code>#2F6FD6</code></li>
+          <li class="care care-sun"><span><svg class="ic ic-doodle"><use href="#d-sun"/></svg></span><strong>Sol</strong><code>#E5A92A</code></li>
+          <li class="care care-spray"><span><svg class="ic ic-doodle"><use href="#d-spray"/></svg></span><strong>Defensivo</strong></li>
+          <li class="care care-fert"><span><svg class="ic ic-doodle"><use href="#d-bag"/></svg></span><strong>Adubo</strong></li>
+        </ul>
+
+        <h3 class="sub-h reveal">Tipografia</h3>
+        <div class="type-demo reveal">
+          <div class="type-hand"><span class="font-handwriting">botânika</span><small>Give You Glory · marca e momentos afetivos</small></div>
+          <div class="type-sans"><span>Olá, Nicole!</span><small>Fonte do sistema (Roboto) · títulos em negrito e texto corrido</small></div>
+        </div>
+
+        <h3 class="sub-h reveal">Doodle icons <small>passe o mouse ou foque para ver o traço</small></h3>
+        <ul class="icon-grid reveal">
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-home"/></svg><span>Home</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-search"/></svg><span>Explorar</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-garden"/></svg><span>Jardim</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-calendar"/></svg><span>Rotina</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-profile"/></svg><span>Perfil</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-camera"/></svg><span>Câmera</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-addplant"/></svg><span>Adicionar</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-drop"/></svg><span>Gota</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-sun"/></svg><span>Sol</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-thermo"/></svg><span>Temperatura</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-bell"/></svg><span>Aviso</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-clock"/></svg><span>Hora</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-edit"/></svg><span>Editar</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-mail"/></svg><span>E-mail</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-lock"/></svg><span>Senha</span></li>
+          <li tabindex="0"><svg class="ic ic-doodle"><use href="#d-check"/></svg><span>Ok</span></li>
+        </ul>
+
+        <h3 class="sub-h reveal">Componentes</h3>
+        <div class="comp-grid reveal">
+          <div class="comp-card">
+            <h4>Pets na ficha</h4>
+            <div class="pet-cards">
+              <div class="pet-chip safe"><span><svg class="ic ic-doodle"><use href="#d-check"/></svg></span><div><small>Pets</small><strong>Segura para cães e gatos</strong></div></div>
+              <div class="pet-chip toxic"><span><svg class="ic ic-doodle"><use href="#d-close"/></svg></span><div><small>Pets</small><strong>Tóxica para cães e gatos</strong></div></div>
+            </div>
+          </div>
+          <div class="comp-card">
+            <h4>Botão principal</h4>
+            <button type="button" class="app-btn" tabindex="-1"><svg class="ic ic-doodle" aria-hidden="true"><use href="#d-addplant"/></svg>Adicionar ao meu jardim</button>
+          </div>
+          <div class="comp-card">
+            <h4>Barra inferior</h4>
+            <div class="mini-nav" aria-hidden="true">
+              <span class="on"><svg class="ic ic-doodle"><use href="#d-home"/></svg>Home</span>
+              <span><svg class="ic ic-doodle"><use href="#d-search"/></svg>Explorar</span>
+              <span><svg class="ic ic-doodle"><use href="#d-garden"/></svg>Jardim</span>
+              <span><svg class="ic ic-doodle"><use href="#d-calendar"/></svg>Rotina</span>
+              <span><svg class="ic ic-doodle"><use href="#d-profile"/></svg>Perfil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         09 · PROTÓTIPO
+         ==================================================================== -->
+    <section class="chapter bg-dark" id="prototipo" data-title="09 · Protótipo">
+      <div class="container-editorial">
+        <header class="chapter-head center reveal">
+          <span class="eyebrow">Capítulo 09 · Protótipo de alta fidelidade</span>
+          <h2>Experimente no Figma</h2>
+          <p class="lead">Antes do código, o protótipo. Clique e navegue como se fosse o app.</p>
+        </header>
+
+        <div class="figma-frame reveal">
+          <div class="figma-bar">
+            <span>Protótipo interativo</span>
+            <a href="https://www.figma.com/proto/TRjfebqelT8vH3s0vg2pf5/BotaniKa?node-id=110-242&amp;p=f&amp;t=mo3gNKvEw3TaJxy9-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=110%3A235&amp;starting-point-node-id=110%3A239&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">Abrir em tela cheia <svg class="ic" aria-hidden="true"><use href="#u-ext"/></svg></a>
+          </div>
+          <div class="figma-stage" id="figmaStage" data-src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FTRjfebqelT8vH3s0vg2pf5%2FBotaniKa%3Fnode-id%3D110-242%26p%3Df%26t%3Dmo3gNKvEw3TaJxy9-1%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D110%253A235%26starting-point-node-id%3D110%253A239%26show-proto-sidebar%3D1">
+            <button type="button" class="figma-facade" id="figmaLoad">
+              <span class="play"><svg class="ic" aria-hidden="true"><use href="#u-play"/></svg></span>
+              <strong>Carregar protótipo</strong>
+              <small>O Figma só é carregado quando você pedir, para a página abrir mais rápido.</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10 · APP REAL
+         ==================================================================== -->
+    <section class="chapter" id="app" data-title="10 · App real">
+      <div class="container-editorial">
+        <header class="chapter-head reveal">
+          <span class="eyebrow">Capítulo 10 · Do protótipo ao app</span>
+          <h2>O app em funcionamento</h2>
+          <p class="lead">As telas reais, na ordem em que uma pessoa as encontra. Escolha uma tela para ver a decisão por trás dela, ou toque no celular para ampliar.</p>
+        </header>
+
+        <div class="tour reveal" data-tabs data-tour>
+          <div class="tour-phone">
+            <button type="button" class="phone phone-tour" id="tourPhone" aria-label="Ampliar a tela selecionada">
+              <span class="phone-screen">
+                <img class="on" src="assets/Telas/boas-vindas.webp" alt="Tela de boas-vindas" data-for="t1" width="736" height="1568" />
+                <img src="assets/Telas/home.webp" alt="Tela Home" data-for="t2" width="736" height="1566" loading="lazy" />
+                <img src="assets/Telas/explorar.webp" alt="Tela Explorar" data-for="t3" width="736" height="1566" loading="lazy" />
+                <img src="assets/Telas/ficha-especie.webp" alt="Ficha da espécie" data-for="t4" width="736" height="1568" loading="lazy" />
+                <img src="assets/Telas/meu-jardim.webp" alt="Tela Meu Jardim" data-for="t5" width="736" height="1566" loading="lazy" />
+                <img src="assets/Telas/rotina-lembretes.webp" alt="Tela Rotina" data-for="t6" width="736" height="1566" loading="lazy" />
+              </span>
+              <span class="phone-zoom" aria-hidden="true"><svg class="ic"><use href="#u-expand"/></svg></span>
+            </button>
+          </div>
+
+          <div class="tour-side">
+            <div class="tablist tablist-tour" role="tablist" aria-label="Telas do app">
+              <button class="tab" role="tab" id="tab-t1" aria-controls="panel-t1" aria-selected="true" data-screen="t1"><span class="tn">01</span>Boas-vindas</button>
+              <button class="tab" role="tab" id="tab-t2" aria-controls="panel-t2" aria-selected="false" tabindex="-1" data-screen="t2"><span class="tn">02</span>Home</button>
+              <button class="tab" role="tab" id="tab-t3" aria-controls="panel-t3" aria-selected="false" tabindex="-1" data-screen="t3"><span class="tn">03</span>Explorar</button>
+              <button class="tab" role="tab" id="tab-t4" aria-controls="panel-t4" aria-selected="false" tabindex="-1" data-screen="t4"><span class="tn">04</span>Ficha da espécie</button>
+              <button class="tab" role="tab" id="tab-t5" aria-controls="panel-t5" aria-selected="false" tabindex="-1" data-screen="t5"><span class="tn">05</span>Meu Jardim</button>
+              <button class="tab" role="tab" id="tab-t6" aria-controls="panel-t6" aria-selected="false" tabindex="-1" data-screen="t6"><span class="tn">06</span>Rotina</button>
+            </div>
+
+            <div class="tabpanel tour-panel" role="tabpanel" id="panel-t1" aria-labelledby="tab-t1">
+              <h3>Boas-vindas</h3>
+              <dl><dt>Objetivo</dt><dd>Receber com calma e abrir o caminho para entrar.</dd>
+              <dt>Decisão</dt><dd>Fundo rosa claro, flor desenhada à mão e o nome em letra manuscrita. Só uma ação: <strong>Iniciar</strong>.</dd>
+              <dt>Efeito</dt><dd>A identidade aparece antes de qualquer formulário.</dd></dl>
+            </div>
+            <div class="tabpanel tour-panel" role="tabpanel" id="panel-t2" aria-labelledby="tab-t2" hidden>
+              <h3>Home</h3>
+              <dl><dt>Objetivo</dt><dd>Mostrar o que importa hoje.</dd>
+              <dt>Decisão</dt><dd>Cartão verde com a contagem de plantas, banner azul “Hora de regar!” e lista de próximos cuidados. A cor e o ícone dizem o tipo de cuidado antes de ler o texto.</dd>
+              <dt>Dor que resolve</dt><dd>03 · rotina que escapa.</dd></dl>
+            </div>
+            <div class="tabpanel tour-panel" role="tabpanel" id="panel-t3" aria-labelledby="tab-t3" hidden>
+              <h3>Explorar</h3>
+              <dl><dt>Objetivo</dt><dd>Descobrir espécies por texto ou por foto.</dd>
+              <dt>Decisão</dt><dd>O botão de câmera mora dentro do campo de busca: identificar é uma forma de pesquisar. Chips de filtro e cartões grandes com nome popular e científico.</dd>
+              <dt>Dor que resolve</dt><dd>01 · não sei que planta é essa.</dd></dl>
+            </div>
+            <div class="tabpanel tour-panel" role="tabpanel" id="panel-t4" aria-labelledby="tab-t4" hidden>
+              <h3>Ficha da espécie</h3>
+              <dl><dt>Objetivo</dt><dd>Responder “posso ter essa planta?” de uma vez.</dd>
+              <dt>Decisão</dt><dd>Quatro cartões (Luz, Rega, Temperatura, Dificuldade) e um cartão <strong>Pets</strong> em largura total, para nunca passar despercebido. O botão <strong>Adicionar ao meu jardim</strong> fica fixo embaixo.</dd>
+              <dt>Dores que resolve</dt><dd>02 e 04 · informação espalhada e risco para pets.</dd></dl>
+            </div>
+            <div class="tabpanel tour-panel" role="tabpanel" id="panel-t5" aria-labelledby="tab-t5" hidden>
+              <h3>Meu Jardim</h3>
+              <dl><dt>Objetivo</dt><dd>Reunir as plantas da pessoa.</dd>
+              <dt>Decisão</dt><dd>Cartões com a foto da própria planta e uma pílula “Regar em: data”. O botão de adicionar fica no campo de busca, no mesmo padrão do Explorar.</dd>
+              <dt>Dor que resolve</dt><dd>05 · falta de organização.</dd></dl>
+            </div>
+            <div class="tabpanel tour-panel" role="tabpanel" id="panel-t6" aria-labelledby="tab-t6" hidden>
+              <h3>Rotina</h3>
+              <dl><dt>Objetivo</dt><dd>Planejar e consultar os cuidados por dia.</dd>
+              <dt>Decisão</dt><dd>Calendário mensal com o dia selecionado em destaque, lista “Cuidados de” e botão <strong>Novo aviso</strong> sempre à vista.</dd>
+              <dt>Dor que resolve</dt><dd>03 e 05 · incerteza e rotina.</dd></dl>
+            </div>
+            <p class="tour-hint"><svg class="ic" aria-hidden="true"><use href="#u-expand"/></svg> Toque no celular para ver em tamanho maior.</p>
+          </div>
+        </div>
+
+        <div class="level-demo reveal">
+          <div class="level-copy">
+            <span class="eyebrow">Detalhe do perfil</span>
+            <h3>O jardim cresce com você</h3>
+            <p>Na aba Perfil, o nível sobe conforme o número de plantas. Arraste para ver como funciona.</p>
+          </div>
+          <div class="level-ui">
+            <label for="levelRange">Plantas no jardim: <output id="levelCount">3</output></label>
+            <input type="range" id="levelRange" min="0" max="12" value="3" />
+            <div class="level-track" id="levelTrack" aria-hidden="true">
+              <span data-lv="0">Semente</span><span data-lv="1">Broto</span><span data-lv="2">Jardineira</span><span data-lv="3">Botânica</span><span data-lv="4">Mestra do Jardim</span>
+            </div>
+            <p class="level-msg" id="levelMsg" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         11 · ENGENHARIA
+         ==================================================================== -->
+    <section class="chapter bg-dark" id="engenharia" data-title="11 · Engenharia">
+      <div class="container-editorial">
+        <header class="chapter-head reveal">
+          <span class="eyebrow">Capítulo 11 · Por trás das telas</span>
+          <h2>Engenharia Android</h2>
+          <p class="lead">Kotlin e Jetpack Compose, um ViewModel central, serviços por assunto e dados em Room, Firebase e três APIs. Toque em uma camada.</p>
+        </header>
+
+        <div class="tabs tabs-layers reveal" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Camadas do app" aria-orientation="vertical">
+            <button class="tab" role="tab" id="tab-l1" aria-controls="panel-l1" aria-selected="true"><span class="ln">1</span><span>Interface<small>Jetpack Compose</small></span></button>
+            <button class="tab" role="tab" id="tab-l2" aria-controls="panel-l2" aria-selected="false" tabindex="-1"><span class="ln">2</span><span>Estado e navegação<small>BotanikaViewModel</small></span></button>
+            <button class="tab" role="tab" id="tab-l3" aria-controls="panel-l3" aria-selected="false" tabindex="-1"><span class="ln">3</span><span>Serviços<small>um por assunto</small></span></button>
+            <button class="tab" role="tab" id="tab-l4" aria-controls="panel-l4" aria-selected="false" tabindex="-1"><span class="ln">4</span><span>Dados e APIs<small>local e remoto</small></span></button>
+          </div>
+
+          <div class="tabpanel layer" role="tabpanel" id="panel-l1" aria-labelledby="tab-l1">
+            <h3>Interface</h3>
+            <p>Telas em Compose organizadas por pasta: <code>home</code>, <code>explore</code>, <code>garden</code>, <code>routine</code>, <code>profile</code>, <code>camera</code> e <code>plants</code>, mais <code>components</code> e <code>theme</code>.</p>
+            <ul><li>Material 3 com tema próprio</li><li>Ícones doodle desenhados em Canvas a partir de caminhos vetoriais</li><li>CameraX para a captura</li></ul>
+          </div>
+          <div class="tabpanel layer" role="tabpanel" id="panel-l2" aria-labelledby="tab-l2" hidden>
+            <h3>Estado e navegação</h3>
+            <p>Um único <code>BotanikaViewModel</code> guarda o jardim, os lembretes e a tela atual.</p>
+            <ul><li>Pilha de telas própria (<code>push</code>, <code>back</code>, <code>resetTo</code>), sem NavHost no app principal</li><li>Listas observáveis do Compose atualizam a interface</li><li>Coroutines para chamadas de rede e banco</li><li>SharedPreferences guarda o e-mail lembrado</li></ul>
+          </div>
+          <div class="tabpanel layer" role="tabpanel" id="panel-l3" aria-labelledby="tab-l3" hidden>
+            <h3>Serviços</h3>
+            <p>Cada integração tem uma classe com responsabilidade clara.</p>
+            <ul><li><code>UsuarioService</code> — conta e perfil</li><li><code>PlantasService</code> — jardim e catálogo, com tradução</li><li><code>PlantNetService</code> — identificação por foto</li><li><code>PerenualService</code> — busca de espécies</li><li><code>LembreteService</code> — Room e alarmes</li></ul>
+          </div>
+          <div class="tabpanel layer" role="tabpanel" id="panel-l4" aria-labelledby="tab-l4" hidden>
+            <h3>Dados e APIs</h3>
+            <p>Cada dado mora onde faz mais sentido.</p>
+            <ul><li><strong>Room</strong>: tabela de lembretes, para funcionar sem internet</li><li><strong>Firestore</strong>: plantas de cada usuário e cache do catálogo</li><li><strong>Firebase Auth</strong>: contas por e-mail e senha</li><li><strong>PlantNet, Perenual e DeepL</strong>: identificação, espécies e tradução, via HTTP</li></ul>
+          </div>
+        </div>
+
+        <h3 class="sub-h reveal">Tecnologias</h3>
+        <ul class="stack-chips reveal">
+          <li><img src="assets/Tech/kotlin.svg" alt="" width="28" height="28" loading="lazy" />Kotlin</li>
+          <li><img src="assets/Tech/compose.svg" alt="" width="28" height="28" loading="lazy" />Jetpack Compose</li>
+          <li><img src="assets/Tech/material.svg" alt="" width="28" height="28" loading="lazy" />Material 3</li>
+          <li><img src="assets/Tech/coroutines.svg" alt="" width="28" height="28" loading="lazy" />Coroutines</li>
+          <li><img src="assets/Tech/room.svg" alt="" width="28" height="28" loading="lazy" />Room</li>
+          <li><img src="assets/Tech/camerax.svg" alt="" width="28" height="28" loading="lazy" />CameraX</li>
+          <li><img src="assets/Tech/firebase.svg" alt="" width="28" height="28" loading="lazy" />Firebase</li>
+          <li><img src="assets/Tech/plantnet.jpg" alt="" width="28" height="28" loading="lazy" />PlantNet</li>
+          <li><img src="assets/Tech/perenual.png" alt="" width="28" height="28" loading="lazy" />Perenual</li>
+          <li><img src="assets/Tech/deepl.svg" alt="" width="28" height="28" loading="lazy" />DeepL</li>
+          <li><img src="assets/Tech/figma.svg" alt="" width="28" height="28" loading="lazy" />Figma</li>
+        </ul>
+
+        <div class="quality reveal">
+          <h3>Como validamos</h3>
+          <p>Durante o desenvolvimento usamos telas de teste manual (pacote <code>ui.testes</code>) para exercitar, isoladas, a busca na Perenual, o cadastro, o login, o Meu Jardim e os lembretes. Testes automatizados ainda não existem e estão no roadmap.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         12 · RESULTADOS
+         ==================================================================== -->
+    <section class="chapter" id="resultados" data-title="12 · Resultados">
+      <div class="container-editorial">
+        <header class="chapter-head reveal">
+          <span class="eyebrow">Capítulo 12 · Retrospectiva</span>
+          <h2>Aprendizados e próximos passos</h2>
+          <p class="lead">O que entregamos, o que foi difícil e para onde o botâniKa pode ir.</p>
+        </header>
+
+        <div class="learn-grid">
+          <article class="learn-card reveal">
+            <h3>Três serviços, muitos estados</h3>
+            <p>Combinar PlantNet, Perenual e DeepL trouxe lentidão, limites de uso e respostas em outro idioma. Tratar cada estado de erro virou parte do design.</p>
+          </article>
+          <article class="learn-card reveal" style="--d:.08s">
+            <h3>Alarmes no Android moderno</h3>
+            <p>A partir do Android 12 o alarme exato depende de permissão. O app tenta o alarme exato e, se não puder, usa um alarme de relógio para o aviso não se perder.</p>
+          </article>
+          <article class="learn-card reveal" style="--d:.16s">
+            <h3>Personalidade em cada detalhe</h3>
+            <p>Desenhar os ícones à mão e dar uma cor a cada tipo de cuidado fez o app parecer um caderno de jardim, não uma planilha.</p>
+          </article>
+          <article class="learn-card reveal" style="--d:.24s">
+            <h3>Trabalhar em dupla</h3>
+            <p>Design e código andaram juntos: o que o protótipo prometia, o código precisava entregar — e vice-versa.</p>
+          </article>
+        </div>
+
+        <h3 class="sub-h reveal">Próximos passos</h3>
+        <ol class="roadmap reveal">
+          <li><span class="tag tag-rose">Em breve</span><strong>Filtro “seguras para pets”</strong><p>Nasce da persona Lucas: filtrar o catálogo por plantas seguras para cães e gatos.</p></li>
+          <li><span class="tag tag-rose">Em breve</span><strong>Chaves de API fora do código</strong><p>Mover as chaves da DeepL e da Perenual para a configuração de build, como já é feito com a do PlantNet.</p></li>
+          <li><span class="tag tag-rose">Em breve</span><strong>Testes automatizados</strong><p>Cobrir serviços e os três fluxos principais com testes unitários e de interface.</p></li>
+          <li><span class="tag tag-sage">Depois</span><strong>Widget na tela inicial</strong><p>Ver as regas do dia sem abrir o app.</p></li>
+          <li><span class="tag tag-sage">Depois</span><strong>Diagnóstico de doenças</strong><p>Analisar manchas e pragas em folhas com modelos de visão computacional.</p></li>
+          <li><span class="tag tag-sage">Ideia</span><strong>Troca de mudas</strong><p>Conectar pessoas da mesma região para compartilhar estacas e dicas.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ENCERRAMENTO
+         ==================================================================== -->
+    <section class="closing" id="encerramento" data-title="Encerramento">
+      <div class="container-editorial">
+        <div class="closing-card reveal">
+          <img src="assets/Logos/logo-rosa.png" alt="" width="72" height="72" loading="lazy" />
+          <h2>“Mais do que identificar plantas, queremos aproximar as pessoas da natureza e tornar o cuidado parte da rotina.”</h2>
+          <p>Gostou? Conheça o app e baixe a versão para Android.</p>
+          <div class="closing-actions">
+            <a href="https://botanika-landing.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-rose">Conhecer o botâniKa <svg class="ic" aria-hidden="true"><use href="#u-ext"/></svg></a>
+            <a href="#prototipo" class="btn btn-outline-light">Rever o protótipo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer-editorial">
+    <div class="container-editorial">
+      <div class="footer-top-grid">
+        <div>
+          <div class="footer-brand-heading">botâniKa</div>
+          <p class="footer-manifesto">Estudo de caso de product design, UX/UI e desenvolvimento Android do app botâniKa. Estudo de caso escrito por Nicole; app desenvolvido por Nicole e Stela.</p>
+        </div>
+        <div>
+          <div class="footer-section-title">Projeto</div>
+          <ul class="footer-link-list">
+            <li><a href="https://botanika-landing.vercel.app/" target="_blank" rel="noopener noreferrer">Landing page</a></li>
+            <li><a href="#prototipo">Protótipo no Figma</a></li>
+            <li><a href="#hero">Voltar ao início</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-section-title">Autoria</div>
+          <ul class="footer-link-list">
+            <li><a href="https://github.com/NicoleOG12" target="_blank" rel="noopener noreferrer">Nicole Oliveira Gonçalves <svg class="ic" aria-hidden="true"><use href="#u-ext"/></svg></a><br><small>Estudo de caso e app</small></li>
+            <li><a href="https://github.com/stela-sm" target="_blank" rel="noopener noreferrer">Stela dos Santos Montenegro <svg class="ic" aria-hidden="true"><use href="#u-ext"/></svg></a><br><small>App</small></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom-row">
+        <div>© 2026 botâniKa</div>
+        <div>Feito com carinho para plantas, pessoas e pets.</div>
+        <div>Desenvolvido por <a href="https://nicodeport.vercel.app/" target="_blank" rel="noopener noreferrer">nicode <svg class="ic" aria-hidden="true"><use href="#u-ext"/></svg></a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tela ampliada" hidden>
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#d-close"/></svg></button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Tela anterior"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg></button>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Próxima tela"><svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></button>
+    <figure class="lb-fig">
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <button class="btn-scroll-top" id="scrollTopBtn" aria-label="Voltar ao topo">
+    <svg class="ic" aria-hidden="true"><use href="#u-up"/></svg>
+  </button>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

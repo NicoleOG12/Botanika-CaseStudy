@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F2"/>
+      <stop offset="100%" stop-color="#FFF8F6"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1E4A31" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Fundo do Diagrama -->
+  <rect width="1000" height="520" rx="24" fill="url(#bgGrad)" stroke="#E8E5DC" stroke-width="2"/>
+
+  <!-- Título do Diagrama -->
+  <text x="500" y="45" font-family="'Playfair Display', Georgia, serif" font-size="22" font-weight="700" fill="#1E4A31" text-anchor="middle">Arquitetura da Informação &amp; Mapa de Telas (Sitemap)</text>
+  <text x="500" y="70" font-family="'DM Sans', sans-serif" font-size="13" fill="#5F7A68" text-anchor="middle">Hierarquia de navegação estruturada em 5 nós principais com Bottom Navigation Bar</text>
+
+  <!-- Nó Raiz (Root) -->
+  <rect x="380" y="95" width="240" height="48" rx="24" fill="#1E4A31" filter="url(#shadow)"/>
+  <text x="500" y="125" font-family="'DM Sans', sans-serif" font-size="15" font-weight="700" fill="#FFF8F6" text-anchor="middle">🌿 BOTANIKA APP (Root)</text>
+
+  <!-- Linhas Conectoras Principais -->
+  <path d="M500 143 L500 175 M110 175 L890 175 M110 175 L110 210 M305 175 L305 210 M500 175 L500 210 M695 175 L695 210 M890 175 L890 210" fill="none" stroke="#EA8AB2" stroke-width="2.5" stroke-dasharray="4,4"/>
+
+  <!-- Coluna 1: Início / Home -->
+  <g transform="translate(20, 210)">
+    <rect width="180" height="42" rx="12" fill="#E4EDE6" stroke="#1E4A31" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="90" y="26" font-family="'DM Sans', sans-serif" font-size="14" font-weight="700" fill="#1E4A31" text-anchor="middle">1. Início (Home)</text>
+    
+    <rect x="10" y="55" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="77" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Tarefas de Rega do Dia</text>
+
+    <rect x="10" y="97" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="119" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Contador de Sedentas</text>
+
+    <rect x="10" y="139" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="161" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Dicas de Cuidado Rápido</text>
+
+    <rect x="10" y="181" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="203" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Atalho para o Jardim</text>
+  </g>
+
+  <!-- Coluna 2: Meu Jardim -->
+  <g transform="translate(215, 210)">
+    <rect width="180" height="42" rx="12" fill="#E4EDE6" stroke="#1E4A31" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="90" y="26" font-family="'DM Sans', sans-serif" font-size="14" font-weight="700" fill="#1E4A31" text-anchor="middle">2. Meu Jardim</text>
+
+    <rect x="10" y="55" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="77" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Grade de Vasos Pessoais</text>
+
+    <rect x="10" y="97" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="119" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Adicionar Nova Planta</text>
+
+    <rect x="10" y="139" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="161" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Detalhes &amp; Ficha do Vaso</text>
+
+    <rect x="10" y="181" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="203" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Registrar Rega Efetuada</text>
+  </g>
+
+  <!-- Coluna 3: Câmera / Scan (Centro Destacado) -->
+  <g transform="translate(410, 210)">
+    <rect width="180" height="42" rx="12" fill="#FFCACF" stroke="#EA8AB2" stroke-width="2" filter="url(#shadow)"/>
+    <text x="90" y="26" font-family="'DM Sans', sans-serif" font-size="14" font-weight="700" fill="#1E4A31" text-anchor="middle">📷 3. Câmera / Scan</text>
+
+    <rect x="10" y="55" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="77" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Visor CameraX Nativo</text>
+
+    <rect x="10" y="97" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="119" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Análise IA (PlantNet API)</text>
+
+    <rect x="10" y="139" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="161" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Tradução PT-BR (DeepL)</text>
+
+    <rect x="10" y="181" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="203" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Ficha com Botão Salvar</text>
+  </g>
+
+  <!-- Coluna 4: Explorar -->
+  <g transform="translate(605, 210)">
+    <rect width="180" height="42" rx="12" fill="#E4EDE6" stroke="#1E4A31" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="90" y="26" font-family="'DM Sans', sans-serif" font-size="14" font-weight="700" fill="#1E4A31" text-anchor="middle">4. Explorar</text>
+
+    <rect x="10" y="55" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="77" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Catálogo Perenual API</text>
+
+    <rect x="10" y="97" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="119" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Filtros de Sol &amp; Rega</text>
+
+    <rect x="10" y="139" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="161" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Tag Toxicidade para Pets</text>
+
+    <rect x="10" y="181" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="203" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Guias Fáceis de Cultivo</text>
+  </g>
+
+  <!-- Coluna 5: Rotina & Perfil -->
+  <g transform="translate(800, 210)">
+    <rect width="180" height="42" rx="12" fill="#E4EDE6" stroke="#1E4A31" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="90" y="26" font-family="'DM Sans', sans-serif" font-size="14" font-weight="700" fill="#1E4A31" text-anchor="middle">5. Rotina &amp; Perfil</text>
+
+    <rect x="10" y="55" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="77" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Lista de Lembretes Locais</text>
+
+    <rect x="10" y="97" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="119" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Criar Alarme (Room DB)</text>
+
+    <rect x="10" y="139" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="161" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Dados do Usuário &amp; Auth</text>
+
+    <rect x="10" y="181" width="160" height="34" rx="8" fill="#FFFFFF" stroke="#E8E5DC"/>
+    <text x="20" y="203" font-family="'DM Sans', sans-serif" font-size="12" fill="#3C5544">• Sair / Redefinir Senha</text>
+  </g>
+
+  <!-- Barra de Navegação Inferior (Rodapé do Diagrama) -->
+  <rect x="250" y="460" width="500" height="44" rx="22" fill="#183C27" filter="url(#shadow)"/>
+  <text x="500" y="488" font-family="'DM Sans', sans-serif" font-size="13" font-weight="600" fill="#E4EDE6" text-anchor="middle">Navegação Contínua via BottomNavBar Customizada em Jetpack Compose</text>
+</svg>

@@ -1,0 +1,167 @@
+/* ==========================================================================
+  DECORAÇÃO DE FUNDO
+   Ramos, florzinhas e manchas de cor bem suaves nas seções.
+   - ::before = ramos/flores/manchas · ::after = pontilhado mascarado num canto.
+   - Tudo com pointer-events:none e abaixo do conteúdo (z-index 0 vs 1).
+   ========================================================================== */
+
+:root {
+  /* Ramo de folhas - versão para fundo claro (verde sálvia) */
+  --deco-branch: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 360' fill='none' stroke='%237da184' stroke-opacity='.55' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(50 20) rotate(18 100 160)'><path d='M100 315C92 230 112 150 100 12'/><g fill='%237da184' fill-opacity='.14'><g transform='translate(98 250) rotate(-35)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(100 228) rotate(215)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(100 180) rotate(-35)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(102 158) rotate(215)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(104 108) rotate(-35)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(103 86) rotate(215)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(100 14) rotate(-90) scale(.8)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g></g></g></svg>");
+
+  /* Mesmo ramo espelhado */
+  --deco-branch-flip: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 360' fill='none' stroke='%237da184' stroke-opacity='.55' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(300 0) scale(-1 1)'><g transform='translate(50 20) rotate(18 100 160)'><path d='M100 315C92 230 112 150 100 12'/><g fill='%237da184' fill-opacity='.14'><g transform='translate(98 250) rotate(-35)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(100 228) rotate(215)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(100 180) rotate(-35)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(102 158) rotate(215)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(104 108) rotate(-35)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(103 86) rotate(215)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(100 14) rotate(-90) scale(.8)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g></g></g></g></svg>");
+
+  /* Florzinha rosa de 5 pétalas */
+  --deco-flower: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23EA8AB2' fill-opacity='.14' stroke='%23EA8AB2' stroke-opacity='.6' stroke-width='1.5'><g transform='translate(50 50)'><ellipse cy='-21' rx='11' ry='20'/><ellipse cy='-21' rx='11' ry='20' transform='rotate(72)'/><ellipse cy='-21' rx='11' ry='20' transform='rotate(144)'/><ellipse cy='-21' rx='11' ry='20' transform='rotate(216)'/><ellipse cy='-21' rx='11' ry='20' transform='rotate(288)'/><circle r='5' fill-opacity='.35'/></g></svg>");
+
+  /* Versões para fundo escuro (traço sálvia clara) */
+  --deco-branch-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 360' fill='none' stroke='%23C8DCD0' stroke-opacity='.3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(50 20) rotate(18 100 160)'><path d='M100 315C92 230 112 150 100 12'/><g fill='%23C8DCD0' fill-opacity='.06'><g transform='translate(98 250) rotate(-35)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(100 228) rotate(215)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(100 180) rotate(-35)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(102 158) rotate(215)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(104 108) rotate(-35)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(103 86) rotate(215)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(100 14) rotate(-90) scale(.8)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g></g></g></svg>");
+
+  --deco-branch-dark-flip: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 360' fill='none' stroke='%23C8DCD0' stroke-opacity='.3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(300 0) scale(-1 1)'><g transform='translate(50 20) rotate(18 100 160)'><path d='M100 315C92 230 112 150 100 12'/><g fill='%23C8DCD0' fill-opacity='.06'><g transform='translate(98 250) rotate(-35)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(100 228) rotate(215)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(100 180) rotate(-35)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(102 158) rotate(215)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(104 108) rotate(-35)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(103 86) rotate(215)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g><g transform='translate(100 14) rotate(-90) scale(.8)'><path d='M0 0C14-22 46-26 64 0C46 26 14 22 0 0Z'/><path d='M4 0H56'/></g></g></g></g></svg>");
+
+  --deco-flower-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23EA8AB2' fill-opacity='.1' stroke='%23EA8AB2' stroke-opacity='.4' stroke-width='1.5'><g transform='translate(50 50)'><ellipse cy='-21' rx='11' ry='20'/><ellipse cy='-21' rx='11' ry='20' transform='rotate(72)'/><ellipse cy='-21' rx='11' ry='20' transform='rotate(144)'/><ellipse cy='-21' rx='11' ry='20' transform='rotate(216)'/><ellipse cy='-21' rx='11' ry='20' transform='rotate(288)'/><circle r='5' fill-opacity='.35'/></g></svg>");
+}
+
+/* ---------- Base comum ---------- */
+.hero::before,
+.hero::after,
+.chapter::before,
+.chapter::after,
+.closing::before,
+.closing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero::before,
+.chapter::before,
+.closing::before {
+  background-repeat: no-repeat;
+}
+
+/* Conteúdo sempre acima da decoração */
+.hero > .container-editorial,
+.chapter > .container-editorial,
+.closing > .container-editorial {
+  position: relative;
+  z-index: 1;
+}
+
+.scroll-cue {
+  z-index: 1;
+}
+
+.closing {
+  position: relative;
+  overflow: hidden;
+}
+
+.chapter {
+  overflow: hidden;
+}
+
+/* ---------- Capítulos claros: padrão alternado (ímpar / par) ---------- */
+.chapter:nth-of-type(odd)::before {
+  background-image:
+    var(--deco-branch-flip),
+    var(--deco-branch),
+    var(--deco-flower),
+    radial-gradient(circle at 96% 4%, rgba(255, 237, 239, 0.9), transparent 34%),
+    radial-gradient(circle at 3% 98%, rgba(228, 237, 230, 0.8), transparent 36%);
+  background-size: 250px auto, 220px auto, 64px auto, auto, auto;
+  background-position: calc(100% + 70px) -40px, -70px calc(100% + 50px), 94% 78%, 0 0, 0 0;
+}
+
+.chapter:nth-of-type(even)::before {
+  background-image:
+    var(--deco-branch),
+    var(--deco-branch-flip),
+    var(--deco-flower),
+    radial-gradient(circle at 3% 5%, rgba(228, 237, 230, 0.85), transparent 36%),
+    radial-gradient(circle at 98% 96%, rgba(255, 237, 239, 0.9), transparent 34%);
+  background-size: 240px auto, 230px auto, 58px auto, auto, auto;
+  background-position: -80px -30px, calc(100% + 60px) calc(100% + 40px), 4% 86%, 0 0, 0 0;
+}
+
+/* Pontilhado discreto num canto (mascarado para sumir suavemente) */
+.chapter:not(.bg-dark)::after {
+  background-image: radial-gradient(circle, rgba(30, 74, 49, 0.2) 1.2px, transparent 1.6px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 0, transparent 22%);
+  mask-image: radial-gradient(circle at 100% 100%, #000 0, transparent 22%);
+}
+
+.chapter:nth-of-type(even):not(.bg-dark)::after {
+  -webkit-mask-image: radial-gradient(circle at 0 0, #000 0, transparent 22%);
+  mask-image: radial-gradient(circle at 0 0, #000 0, transparent 22%);
+}
+
+/* ---------- Capítulos escuros ---------- */
+.chapter.bg-dark::before {
+  background-image:
+    var(--deco-branch-dark-flip),
+    var(--deco-branch-dark),
+    var(--deco-flower-dark),
+    radial-gradient(circle at 92% 8%, rgba(234, 138, 178, 0.14), transparent 36%),
+    radial-gradient(circle at 6% 96%, rgba(125, 161, 132, 0.16), transparent 38%);
+  background-size: 260px auto, 230px auto, 60px auto, auto, auto;
+  background-position: calc(100% + 80px) -40px, -80px calc(100% + 50px), 90% 82%, 0 0, 0 0;
+}
+
+/* ---------- Hero ---------- */
+.hero::before {
+  background-image:
+    var(--deco-branch),
+    var(--deco-branch-flip),
+    var(--deco-flower),
+    var(--deco-flower),
+    radial-gradient(circle at 2% 100%, rgba(228, 237, 230, 0.95), transparent 38%);
+  background-size: 250px auto, 270px auto, 66px auto, 44px auto, auto;
+  background-position: -80px 100%, calc(100% + 80px) 0, 47% 90%, 4% 14%, 0 0;
+}
+
+.hero::after {
+  background-image: radial-gradient(circle, rgba(30, 74, 49, 0.2) 1.2px, transparent 1.6px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(circle at 0 100%, #000 0, transparent 20%);
+  mask-image: radial-gradient(circle at 0 100%, #000 0, transparent 20%);
+}
+
+/* ---------- Encerramento ---------- */
+.closing::before {
+  background-image:
+    var(--deco-branch),
+    var(--deco-branch-flip),
+    var(--deco-flower),
+    radial-gradient(circle at 50% 100%, rgba(255, 202, 207, 0.35), transparent 50%);
+  background-size: 240px auto, 240px auto, 60px auto, auto;
+  background-position: -70px 100%, calc(100% + 70px) 0, 88% 88%, 0 0;
+}
+
+/* ---------- Mobile: menos e menor ---------- */
+@media (max-width: 760px) {
+  .chapter:nth-of-type(odd)::before {
+    background-size: 150px auto, 140px auto, 44px auto, auto, auto;
+    background-position: calc(100% + 45px) -20px, -50px calc(100% + 30px), 92% 94%, 0 0, 0 0;
+  }
+  .chapter:nth-of-type(even)::before {
+    background-size: 150px auto, 150px auto, 42px auto, auto, auto;
+    background-position: -55px -15px, calc(100% + 45px) calc(100% + 25px), 6% 96%, 0 0, 0 0;
+  }
+  .chapter.bg-dark::before {
+    background-size: 160px auto, 150px auto, 44px auto, auto, auto;
+    background-position: calc(100% + 50px) -20px, -55px calc(100% + 30px), 90% 94%, 0 0, 0 0;
+  }
+  .hero::before {
+    background-size: 150px auto, 160px auto, 46px auto, 34px auto, auto;
+    background-position: -55px 100%, calc(100% + 55px) 0, 88% 96%, 6% 40%, 0 0;
+  }
+  .closing::before {
+    background-size: 150px auto, 150px auto, 44px auto, auto;
+    background-position: -50px 100%, calc(100% + 50px) 0, 90% 94%, 0 0;
+  }
+}

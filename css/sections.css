@@ -1,0 +1,22 @@
+/* ==========================================================================
+   BOTANIKA CASE STUDY - SEÇÕES & CAPÍTULOS
+   Hub central de importação modular das seções editoriais do estudo de caso.
+   ========================================================================== */
+
+/* 00 · Hero & Estrutura Base de Capítulos */
+@import url("sections/00-hero.css");
+
+/* 01 · Discovery (Capítulos 01 a 04: Resumo, Origem, Problema e Pesquisa) */
+@import url("sections/01-discovery.css");
+
+/* 02 · Architecture (Capítulos 05 a 07: Definição, Requisitos e Sitemap) */
+@import url("sections/02-architecture.css");
+
+/* 03 · Design System (Capítulo 08: Logos, Cores, Tipografia, Ícones e UI) */
+@import url("sections/03-design-system.css");
+
+/* 04 · App Tour & Protótipo (Capítulos 09 e 10: Figma, Telas e Nível do Jardim) */
+@import url("sections/04-app-tour.css");
+
+/* 05 · Engenharia & Resultados (Capítulos 11, 12, Encerramento e Responsivo) */
+@import url("sections/05-engineering.css");

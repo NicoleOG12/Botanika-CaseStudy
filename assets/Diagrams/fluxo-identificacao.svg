@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="100%" height="100%">
+  <defs>
+    <filter id="flowShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E4A31" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA8AB2"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="360" rx="20" fill="#FFF8F6" stroke="#E8E5DC" stroke-width="2"/>
+
+  <text x="500" y="40" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" fill="#1E4A31" text-anchor="middle">Fluxo 01 — Identificação Botânica por Imagem &amp; Tradução</text>
+  <text x="500" y="62" font-family="'DM Sans', sans-serif" font-size="12" fill="#5F7A68" text-anchor="middle">Jornada técnica da captura com CameraX até o retorno taxonômico traduzido e salvo no Jardim</text>
+
+  <!-- Step 1: Câmera -->
+  <g transform="translate(30, 100)">
+    <rect width="160" height="150" rx="14" fill="#FFFFFF" stroke="#E8E5DC" stroke-width="1.5" filter="url(#flowShadow)"/>
+    <rect x="15" y="15" width="130" height="24" rx="12" fill="#E4EDE6"/>
+    <text x="80" y="31" font-family="'DM Sans', sans-serif" font-size="11" font-weight="700" fill="#1E4A31" text-anchor="middle">01 · INTERFACE</text>
+    <text x="80" y="70" font-family="'DM Sans', sans-serif" font-size="14" font-weight="700" fill="#1E4A31" text-anchor="middle">Abrir Câmera</text>
+    <text x="80" y="92" font-family="'DM Sans', sans-serif" font-size="11" fill="#5F7A68" text-anchor="middle">Visor CameraX</text>
+    <text x="80" y="110" font-family="'DM Sans', sans-serif" font-size="11" fill="#5F7A68" text-anchor="middle">Enquadrar folha/flor</text>
+    <rect x="25" y="125" width="110" height="16" rx="8" fill="#FFF0F3"/>
+    <text x="80" y="137" font-family="'DM Sans', sans-serif" font-size="9" font-weight="700" fill="#C96891" text-anchor="middle">Disparar Foto</text>
+  </g>
+
+  <!-- Seta 1 -> 2 -->
+  <line x1="195" y1="175" x2="230" y2="175" stroke="#EA8AB2" stroke-width="2.5" marker-end="url(#arrowHead)"/>
+
+  <!-- Step 2: Upload & Otimização -->
+  <g transform="translate(235, 100)">
+    <rect width="160" height="150" rx="14" fill="#FFFFFF" stroke="#E8E5DC" stroke-width="1.5" filter="url(#flowShadow)"/>
+    <rect x="15" y="15" width="130" height="24" rx="12" fill="#E4EDE6"/>
+    <text x="80" y="31" font-family="'DM Sans', sans-serif" font-size="11" font-weight="700" fill="#1E4A31" text-anchor="middle">02 · PROCESSAMENTO</text>
+    <text x="80" y="70" font-family="'DM Sans', sans-serif" font-size="14" font-weight="700" fill="#1E4A31" text-anchor="middle">Compressão</text>
+    <text x="80" y="92" font-family="'DM Sans', sans-serif" font-size="11" fill="#5F7A68" text-anchor="middle">Otimizar JPEG</text>
+    <text x="80" y="110" font-family="'DM Sans', sans-serif" font-size="11" fill="#5F7A68" text-anchor="middle">MultipartBody Retrofit</text>
+    <rect x="25" y="125" width="110" height="16" rx="8" fill="#EAF8EE"/>
+    <text x="80" y="137" font-family="'DM Sans', sans-serif" font-size="9" font-weight="700" fill="#2D8A4E" text-anchor="middle">Envio Seguro</text>
+  </g>
+
+  <!-- Seta 2 -> 3 -->
+  <line x1="400" y1="175" x2="435" y2="175" stroke="#EA8AB2" stroke-width="2.5" marker-end="url(#arrowHead)"/>
+
+  <!-- Step 3: PlantNet API -->
+  <g transform="translate(440, 100)">
+    <rect width="160" height="150" rx="14" fill="#EAF8EE" stroke="#2D8A4E" stroke-width="1.5" filter="url(#flowShadow)"/>
+    <rect x="15" y="15" width="130" height="24" rx="12" fill="#2D8A4E"/>
+    <text x="80" y="31" font-family="'DM Sans', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">03 · PLANTNET API</text>
+    <text x="80" y="70" font-family="'DM Sans', sans-serif" font-size="14" font-weight="700" fill="#1E4A31" text-anchor="middle">Visão Computacional</text>
+    <text x="80" y="92" font-family="'DM Sans', sans-serif" font-size="11" fill="#3C5544" text-anchor="middle">Comparar Espécies</text>
+    <text x="80" y="110" font-family="'DM Sans', sans-serif" font-size="11" fill="#3C5544" text-anchor="middle">Taxonomia Científica</text>
+    <rect x="25" y="125" width="110" height="16" rx="8" fill="#FFFFFF"/>
+    <text x="80" y="137" font-family="'DM Sans', sans-serif" font-size="9" font-weight="700" fill="#2D8A4E" text-anchor="middle">Score &gt; 85% Confiável</text>
+  </g>
+
+  <!-- Seta 3 -> 4 -->
+  <line x1="605" y1="175" x2="640" y2="175" stroke="#EA8AB2" stroke-width="2.5" marker-end="url(#arrowHead)"/>
+
+  <!-- Step 4: DeepL Translation API -->
+  <g transform="translate(645, 100)">
+    <rect width="160" height="150" rx="14" fill="#FFFFFF" stroke="#E8E5DC" stroke-width="1.5" filter="url(#flowShadow)"/>
+    <rect x="15" y="15" width="130" height="24" rx="12" fill="#E4EDE6"/>
+    <text x="80" y="31" font-family="'DM Sans', sans-serif" font-size="11" font-weight="700" fill="#1E4A31" text-anchor="middle">04 · DEEPL API</text>
+    <text x="80" y="70" font-family="'DM Sans', sans-serif" font-size="14" font-weight="700" fill="#1E4A31" text-anchor="middle">Tradução PT-BR</text>
+    <text x="80" y="92" font-family="'DM Sans', sans-serif" font-size="11" fill="#5F7A68" text-anchor="middle">Termos de Irrigação</text>
+    <text x="80" y="110" font-family="'DM Sans', sans-serif" font-size="11" fill="#5F7A68" text-anchor="middle">Luz e Adubação</text>
+    <rect x="25" y="125" width="110" height="16" rx="8" fill="#FFF0F3"/>
+    <text x="80" y="137" font-family="'DM Sans', sans-serif" font-size="9" font-weight="700" fill="#C96891" text-anchor="middle">Texto em Português</text>
+  </g>
+
+  <!-- Seta 4 -> 5 -->
+  <line x1="810" y1="175" x2="845" y2="175" stroke="#EA8AB2" stroke-width="2.5" marker-end="url(#arrowHead)"/>
+
+  <!-- Step 5: Ficha da Espécie & Salvar -->
+  <g transform="translate(850, 100)">
+    <rect width="125" height="150" rx="14" fill="#1E4A31" filter="url(#flowShadow)"/>
+    <rect x="10" y="15" width="105" height="24" rx="12" fill="#E4EDE6"/>
+    <text x="62" y="31" font-family="'DM Sans', sans-serif" font-size="10" font-weight="700" fill="#1E4A31" text-anchor="middle">05 · FIM</text>
+    <text x="62" y="70" font-family="'DM Sans', sans-serif" font-size="13" font-weight="700" fill="#FFF8F6" text-anchor="middle">Ficha Pronta</text>
+    <text x="62" y="92" font-family="'DM Sans', sans-serif" font-size="10" fill="#E4EDE6" text-anchor="middle">Aviso Pet</text>
+    <text x="62" y="110" font-family="'DM Sans', sans-serif" font-size="10" fill="#E4EDE6" text-anchor="middle">Guia de Rega</text>
+    <rect x="12" y="125" width="100" height="16" rx="8" fill="#EA8AB2"/>
+    <text x="62" y="137" font-family="'DM Sans', sans-serif" font-size="9" font-weight="700" fill="#122F1E" text-anchor="middle">+ Salvar Jardim</text>
+  </g>
+
+  <!-- Rodapé do Diagrama com Destaque de Tratamento de Erros -->
+  <rect x="150" y="295" width="700" height="38" rx="19" fill="#183C27"/>
+  <text x="500" y="319" font-family="'DM Sans', sans-serif" font-size="12" font-weight="600" fill="#E4EDE6" text-anchor="middle">✦ Tratamento de Fallbacks: Se a API falhar, o app ativa o catálogo offline local (PlantGuides) imediatamente.</text>
+</svg>

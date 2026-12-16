@@ -1,0 +1,238 @@
+/* ==========================================================================
+   04 · APP TOUR & PROTOTYPE (Capítulos 09 e 10: Figma, Telas e Nível do Jardim)
+   ========================================================================== */
+
+/* ---------- 09 Protótipo ---------- */
+.figma-frame {
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 1px solid var(--botanika-green-surface);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: #0a1a11;
+  box-shadow: var(--shadow-elevated);
+}
+
+.figma-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 12px 18px;
+  background: var(--botanika-green-surface);
+  color: var(--botanika-sage);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.figma-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.figma-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.figma-facade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: var(--space-lg);
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+  color: #ffffff;
+  font-family: inherit;
+  background: radial-gradient(500px 300px at 50% 40%, rgba(234, 138, 178, 0.25), transparent), var(--botanika-green-deep);
+}
+
+.figma-facade .play {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--botanika-rose);
+  color: var(--botanika-green-deep);
+  font-size: 1.8rem;
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.figma-facade:hover .play {
+  transform: scale(1.1);
+}
+
+.figma-facade .play .ic {
+  fill: currentColor;
+  stroke: none;
+  margin-left: 4px;
+}
+
+.figma-facade strong {
+  font-size: 1.3rem;
+}
+
+.figma-facade small {
+  max-width: 360px;
+  color: var(--botanika-sage-border);
+}
+
+/* ---------- 10 App real ---------- */
+.tour {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.tour-phone {
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg) 0;
+  background: radial-gradient(closest-side, var(--botanika-pink), transparent);
+}
+
+.phone-tour {
+  cursor: zoom-in;
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.phone-tour:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.phone-tour img {
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.phone-tour img.on {
+  opacity: 1;
+}
+
+.phone-zoom {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--botanika-green);
+  box-shadow: var(--shadow-card);
+}
+
+.tablist-tour {
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+}
+
+.tablist-tour .tab {
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.tn {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  opacity: 0.7;
+}
+
+.tour-panel h3 {
+  margin-bottom: var(--space-sm);
+}
+
+.tour-panel dl {
+  display: grid;
+  gap: 6px;
+}
+
+.tour-panel dt {
+  margin-top: 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--botanika-rose-dark);
+}
+
+.tour-panel dd {
+  margin: 0;
+}
+
+.tour-hint {
+  margin-top: var(--space-md);
+  font-size: 0.85rem;
+  color: var(--botanika-text-muted);
+}
+
+/* ---------- Nível do Jardim (Gamificação) ---------- */
+.level-demo {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-xl);
+  align-items: center;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding: var(--space-xl);
+  background: var(--botanika-bg);
+  border: 1px solid var(--botanika-border);
+  border-radius: var(--radius-xl);
+}
+
+.level-ui label {
+  font-weight: 600;
+  color: var(--botanika-green);
+}
+
+.level-ui input[type="range"] {
+  width: 100%;
+  margin: 14px 0;
+  accent-color: var(--botanika-green);
+}
+
+.level-track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.level-track span {
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--botanika-sage-light);
+  color: var(--botanika-text-muted);
+  transition: background-color var(--duration-normal), color var(--duration-normal), transform var(--duration-normal) var(--ease-spring);
+}
+
+.level-track span.reached {
+  background: var(--botanika-sage);
+  color: var(--botanika-green);
+}
+
+.level-track span.current {
+  background: var(--botanika-green);
+  color: #ffffff;
+  transform: translateY(-4px);
+}
+
+.level-msg {
+  margin-top: var(--space-sm);
+  font-weight: 600;
+  color: var(--botanika-rose-dark);
+  min-height: 1.6em;
+}

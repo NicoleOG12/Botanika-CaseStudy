@@ -1,0 +1,347 @@
+/* ==========================================================================
+   03 · DESIGN SYSTEM (Capítulo 08: Logos, Cores, Tipografia, Ícones e UI)
+   ========================================================================== */
+
+/* ---------- Logos e Identidade ---------- */
+.logo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.logo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  background: var(--botanika-bg-card);
+  border: 1px solid var(--botanika-border);
+  text-align: center;
+}
+
+.logo-card img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.logo-card .wordmark {
+  font-family: var(--font-hand);
+  font-size: 2.2rem;
+  color: var(--botanika-green);
+  line-height: 1;
+}
+
+.logo-card small {
+  color: var(--botanika-text-muted);
+}
+
+.logo-card.dark {
+  background: var(--botanika-green-deep);
+  border-color: var(--botanika-green-surface);
+}
+
+.logo-card.dark .wordmark {
+  color: var(--botanika-pink);
+}
+
+.logo-card.dark small {
+  color: var(--botanika-sage-border);
+}
+
+/* ---------- Paleta de Cores e Cuidados ---------- */
+.swatches {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+.swatch {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  background: var(--botanika-bg-card);
+  border: 1px solid var(--botanika-border);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  transition: transform var(--duration-fast) var(--ease-spring), box-shadow var(--duration-fast);
+  display: grid;
+  gap: 2px;
+}
+
+.swatch:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.swatch-chip {
+  display: block;
+  height: 76px;
+  border-radius: var(--radius-md);
+  background: var(--c);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  margin-bottom: 8px;
+}
+
+.swatch strong {
+  font-size: 0.92rem;
+  color: var(--botanika-green);
+}
+
+.swatch code {
+  font-size: 0.82rem;
+  color: var(--botanika-rose-dark);
+  font-weight: 700;
+}
+
+.swatch small {
+  font-size: 0.76rem;
+  color: var(--botanika-text-muted);
+}
+
+.care-row {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+.care {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--cb);
+  border: 1px solid var(--bd);
+}
+
+.care span {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--cc);
+  font-size: 1.4rem;
+}
+
+.care strong {
+  color: var(--botanika-green);
+}
+
+.care code {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--botanika-text-muted);
+}
+
+.care-water {
+  --cb: var(--status-water-bg);
+  --cc: var(--status-water);
+  --bd: #cfe0f7;
+}
+
+.care-sun {
+  --cb: var(--status-sun-bg);
+  --cc: var(--status-sun);
+  --bd: #f6e7b7;
+}
+
+.care-spray {
+  --cb: var(--status-safe-bg);
+  --cc: var(--status-safe);
+  --bd: #cdebd6;
+}
+
+.care-fert {
+  --cb: var(--status-warning-bg);
+  --cc: #A8683A;
+  --bd: #f4d9b8;
+}
+
+/* ---------- Tipografia e Ícones ---------- */
+.type-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.type-demo > div {
+  background: var(--botanika-bg-card);
+  border: 1px solid var(--botanika-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  display: grid;
+  gap: 8px;
+}
+
+.type-hand .font-handwriting {
+  font-size: 3.4rem;
+  color: var(--botanika-green);
+}
+
+.type-sans span {
+  font: 700 2.4rem/1.1 Roboto, var(--font-sans);
+  color: var(--botanika-green);
+}
+
+.type-demo small {
+  color: var(--botanika-text-muted);
+}
+
+.icon-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: var(--space-sm);
+}
+
+.icon-grid li {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  padding: 16px 6px;
+  background: var(--botanika-bg-card);
+  border: 1px solid var(--botanika-border);
+  border-radius: var(--radius-md);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--botanika-text-muted);
+  cursor: default;
+  transition: border-color var(--duration-fast), transform var(--duration-fast);
+}
+
+.icon-grid li .ic {
+  width: 30px;
+  height: 30px;
+  color: var(--botanika-green);
+}
+
+.icon-grid li:hover,
+.icon-grid li:focus-visible {
+  border-color: var(--botanika-rose);
+  transform: translateY(-3px);
+}
+
+.icon-grid li:hover .ic path,
+.icon-grid li:focus-visible .ic path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s ease forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Componentes de UI e Chips ---------- */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.comp-card {
+  background: var(--botanika-bg-card);
+  border: 1px solid var(--botanika-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  align-content: start;
+}
+
+.comp-card h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--botanika-text-light);
+}
+
+.pet-cards {
+  display: grid;
+  gap: 10px;
+}
+
+.pet-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1.5px solid var(--botanika-outline);
+}
+
+.pet-chip > span {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--botanika-sage);
+  color: var(--botanika-green);
+}
+
+.pet-chip.toxic > span {
+  background: var(--status-toxic-bg);
+  color: var(--status-toxic);
+}
+
+.pet-chip small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--botanika-text-muted);
+}
+
+.pet-chip strong {
+  color: var(--botanika-green);
+  font-size: 0.92rem;
+}
+
+.app-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--botanika-green);
+  color: #ffffff;
+  font: 700 1rem Roboto, var(--font-sans);
+}
+
+.mini-nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid var(--botanika-outline);
+}
+
+.mini-nav span {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 16px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--botanika-text-muted);
+}
+
+.mini-nav span.on {
+  background: var(--botanika-sage);
+  color: var(--botanika-green);
+}

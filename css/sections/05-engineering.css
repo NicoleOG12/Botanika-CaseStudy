@@ -1,0 +1,282 @@
+/* ==========================================================================
+   05 · ENGINEERING & RETROSPECTIVE (Capítulos 11, 12, Encerramento e Responsivo)
+   ========================================================================== */
+
+/* ---------- 11 Engenharia ---------- */
+.tabs-layers {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.tabs-layers .tablist {
+  flex-direction: column;
+}
+
+.tabs-layers .tab {
+  background: var(--botanika-green-surface);
+  border-color: #1f452d;
+  color: var(--botanika-sage);
+}
+
+.tabs-layers .tab[aria-selected="true"] {
+  background: var(--botanika-rose);
+  border-color: var(--botanika-rose);
+  color: var(--botanika-green-deep);
+}
+
+.ln {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+}
+
+.layer {
+  background: var(--botanika-green-surface);
+  border-color: #1f452d;
+}
+
+.layer p,
+.layer li {
+  color: var(--botanika-sage);
+}
+
+.layer ul {
+  margin: var(--space-md) 0 0 1.2rem;
+  display: grid;
+  gap: 6px;
+}
+
+.layer code,
+.quality code {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--botanika-pink);
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 0.88em;
+}
+
+.stack-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stack-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 10px;
+  background: var(--botanika-green-surface);
+  border: 1px solid #1f452d;
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: border-color var(--duration-fast), transform var(--duration-fast);
+}
+
+.stack-chips li:hover {
+  border-color: var(--botanika-rose);
+  transform: translateY(-2px);
+}
+
+.stack-chips img {
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  background: #ffffff;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.quality {
+  margin-top: var(--space-2xl);
+  padding: var(--space-lg) var(--space-xl);
+  border: 1px dashed #2d6a45;
+  border-radius: var(--radius-xl);
+}
+
+.quality h3 {
+  font-size: 1.2rem;
+  margin-bottom: var(--space-xs);
+}
+
+/* ---------- 12 Resultados ---------- */
+.learn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.learn-card {
+  padding: var(--space-xl);
+  background: var(--botanika-bg-card);
+  border: 1px solid var(--botanika-border);
+  border-radius: var(--radius-xl);
+  border-top: 4px solid var(--botanika-rose);
+}
+
+.learn-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-xs);
+}
+
+.roadmap {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.roadmap li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: var(--space-lg);
+  background: var(--botanika-bg-card);
+  border: 1px solid var(--botanika-border);
+  border-radius: var(--radius-lg);
+}
+
+.roadmap .tag {
+  justify-self: start;
+}
+
+.roadmap p {
+  font-size: 0.93rem;
+  color: var(--botanika-text-muted);
+  margin: 0;
+}
+
+/* ---------- Encerramento ---------- */
+.closing {
+  padding: clamp(72px, 9vw, 120px) 0;
+  background: var(--botanika-bg-cream);
+}
+
+.closing-card {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+  padding: clamp(2rem, 5vw, 4rem);
+  background: var(--botanika-green-deep);
+  border-radius: 40px;
+  color: var(--botanika-sage);
+  box-shadow: var(--shadow-elevated);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-md);
+}
+
+.closing-card h2 {
+  color: #ffffff;
+  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+  line-height: 1.3;
+}
+
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1000px) {
+  .hero-grid,
+  .tour,
+  .level-demo,
+  .tabs-side,
+  .tabs-layers {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    order: -1;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .tldr-grid,
+  .story-grid,
+  .photo-strip,
+  .roadmap,
+  .comp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-row,
+  .care-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .swatches {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .icon-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .tabs-side .tablist,
+  .tabs-layers .tablist {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .learn-grid,
+  .req-grid,
+  .type-demo,
+  .logo-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .persona {
+    grid-template-columns: 1fr;
+  }
+
+  .persona-photo {
+    max-width: 220px;
+    aspect-ratio: 1;
+  }
+
+  .pain-body,
+  .persona-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .float-chip {
+    display: none;
+  }
+
+  .tablist-nav .tab span {
+    font-size: 0.7rem;
+  }
+
+  .step-detail {
+    margin-left: 12px;
+  }
+
+  .stepper-nav .btn {
+    padding: 10px 14px;
+  }
+
+  .figma-stage {
+    aspect-ratio: 9 / 14;
+  }
+
+  .icon-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
