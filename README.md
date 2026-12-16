@@ -1,74 +1,164 @@
-# Botanika Case Study — Experiência Digital Completa
+<div align="center">
 
-Este projeto apresenta o estudo de caso completo de **Product Design, UX/UI e Desenvolvimento Android** do aplicativo **Botanika**, o app foi concebido e desenvolvido por **Nicole Oliveira Gonçalves** e **Stela Montenegro**; este estudo de caso foi escrito por **Nicole**.
+  <img src="assets/Logos/logo-verde.png" alt="Logo botâniKa" width="120" />
+
+  # botâniKa — Estudo de Caso
+  ### Product Design, UX/UI & Desenvolvimento Android Nativo
+
+  <p align="center">
+    <i>“Mais do que identificar plantas, queremos aproximar as pessoas da natureza e tornar o cuidado parte da rotina.”</i>
+  </p>
+
+  <p align="center">
+    <a href="https://botanika-landing.vercel.app/" target="_blank">
+      <img src="https://img.shields.io/badge/Landing_Page-1E4A31?style=for-the-badge&logo=vercel&logoColor=EA8AB2" alt="Landing Page" />
+    </a>
+    <a href="https://www.figma.com/proto/TRjfebqelT8vH3s0vg2pf5/BotaniKa?node-id=110-242" target="_blank">
+      <img src="https://img.shields.io/badge/Figma_Prototype-EA8AB2?style=for-the-badge&logo=figma&logoColor=1E4A31" alt="Protótipo Figma" />
+    </a>
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/License-MIT-E4EDE6?style=for-the-badge&logo=opensourceinitiative&logoColor=1E4A31" alt="Licença MIT" />
+    </a>
+  </p>
+
+  <p align="center">
+    <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" />
+    <img src="https://img.shields.io/badge/Jetpack_Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" />
+    <img src="https://img.shields.io/badge/Material_3-757575?style=flat-square&logo=materialdesign&logoColor=white" />
+    <img src="https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black" />
+    <img src="https://img.shields.io/badge/CameraX-02569B?style=flat-square&logo=android&logoColor=white" />
+    <img src="https://img.shields.io/badge/Room_DB-3DDC84?style=flat-square&logo=sqlite&logoColor=black" />
+  </p>
+
+</div>
 
 ---
 
-## 🌿 Sobre o Projeto
+## 🌿 Sobre o Estudo de Caso
 
-O site documenta toda a trajetória do produto, desde a motivação humana inicial até a implementação do aplicativo funcional nativo para Android com Jetpack Compose, Material 3 e integrações com APIs especializadas.
+O **botâniKa** é um ecossistema digital criado para conectar pessoas, plantas e pets. Este projeto documenta a jornada completa de concepção do produto — desde a pesquisa com usuários e benchmarking de mercado até a criação do Design System no Figma e a implementação de um aplicativo nativo para Android.
 
-### Destaques do Estudo de Caso:
-- **Narrativa em 12 capítulos**, na ordem descoberta → definição → design → implementação → resultados:
-  01 Resumo · 02 Origem · 03 Problema · 04 Pesquisa (personas e benchmarking) · 05 Definição (objetivos, pilares, requisitos) · 06 Arquitetura da informação · 07 Fluxos · 08 Design system · 09 Protótipo Figma · 10 App real · 11 Engenharia · 12 Resultados e roadmap.
-- **Protótipo antes das telas reais:** o Figma (cap. 9) vem antes do app implementado (cap. 10).
-- **Interações:** abas e steppers de fluxo, sitemap por aba, citação revelada palavra a palavra, contadores animados, paleta clicável, protótipo Figma carregado sob demanda, tour das telas com lightbox, slider de nível do jardim, trilho lateral de capítulos e barra de progresso.
-- **Acessibilidade:** skip-link, abas ARIA com teclado, drawer acessível e suporte a `prefers-reduced-motion`.
-- **Arquitetura técnica & stack Android:** Kotlin, Jetpack Compose, Room, Firebase Auth/Firestore, CameraX, PlantNet, Perenual e DeepL.
+> ✍️ **Autoria:**  
+> - **Estudo de Caso & Product Design:** [Nicole Oliveira Gonçalves](https://github.com/NicoleOG12)  
+> - **Desenvolvimento do App Android:** [Nicole Oliveira Gonçalves](https://github.com/NicoleOG12) e [Stela Montenegro](https://github.com/stela-sm)
 
 ---
 
-## 📁 Estrutura de Arquivos
+## 📖 Estrutura Editorial em 12 Capítulos
 
-```
+A narrativa é organizada em uma sequência lógica editorial de descoberta, definição, design e engenharia:
+
+| Cap. | Título | Foco Principal |
+|:---:|:---|:---|
+| **01** | **Resumo do Projeto** | Visão executiva, métricas de entrega e tldr |
+| **02** | **Origem da Ideia** | Motivação humana, frustrações reais e propósito do app |
+| **03** | **O Problema** | Dores dos usuários: regas esquecidas, toxicidade para pets e nomes científicos |
+| **04** | **Pesquisa de Usuários** | Personas aprofundadas e análise competitiva de mercado |
+| **05** | **Definição do Produto** | Objetivos estratégicos, pilares da marca e matriz de requisitos |
+| **06** | **Arquitetura da Informação** | Jornadas de usuário, sitemap e hierarquia de navegação |
+| **07** | **Fluxos Principais** | Identificação por câmera, rotina de rega e adição de espécies |
+| **08** | **Design System** | Paleta de cores, tipografia editorial, ícones manuais e componentes |
+| **09** | **Protótipo Interativo** | Protótipo navegável em alta fidelidade no Figma |
+| **10** | **O App Real** | Telas reais implementadas em Jetpack Compose e gamificação do jardim |
+| **11** | **Engenharia & Stack** | Arquitetura técnica Android, Clean Architecture e consumo de APIs |
+| **12** | **Retrospectiva & Roadmap** | Aprendizados técnicos e próximos passos do produto |
+
+---
+
+## ✨ Destaques de UX & Funcionalidades
+
+- 📸 **Identificação de Espécies:** Integração com CameraX e API do PlantNet para reconhecimento visual de folhas e flores.
+- 🐾 **Atenção Pet-Friendly:** Filtro e alertas destacados sobre plantas seguras ou tóxicas para cães e gatos.
+- 💧 **Rotina Inteligente de Cuidados:** Agendamento de rega, adubação e borrifação com alarmes exatos no Android.
+- 🎨 **Identidade Visual com Alma:** Ícones desenhados à mão (doodles), paleta verde sálvia e rosa blush, e tipografia acolhedora.
+- 🌱 **Gamificação do Jardim:** Evolução do perfil do usuário de *Semente* até *Mestra do Jardim*.
+
+---
+
+## 🛠️ Stack Tecnológica
+
+### 📱 Aplicativo Android
+- **Linguagem & UI:** Kotlin + Jetpack Compose + Material Design 3
+- **Arquitetura:** MVVM + Clean Architecture + Coroutines & Flow
+- **Armazenamento:** Room Database (Offline-first) + Firebase Firestore
+- **Autenticação:** Firebase Auth
+- **Câmera:** CameraX API
+- **APIs Externas:** PlantNet API (Visão Computacional), Perenual API (Guia de Cultivo) e DeepL API (Tradução)
+
+### 🌐 Web & Estudo de Caso
+- **Arquitetura:** Clean Vanilla Architecture com **ES Modules (ES6)**
+- **Estilos:** CSS Modular em Camadas (ITCSS Pattern) + Tokens de Design
+- **Acessibilidade (a11y):** WAI-ARIA Tabs, navegação por teclado, Focus Trap no Drawer e suporte a `prefers-reduced-motion`
+- **Performance:** Lazy loading de iframes pesados (Figma on-demand), assets vetoriais otimizados
+
+---
+
+## 📁 Estrutura do Repositório
+
+```bash
 Botanika-CaseStudy/
-├── index.html                # Página principal com todas as seções e meta tags
-├── ARCHITECTURE.md           # Guia detalhado da arquitetura e padrões técnicos
-├── css/
-│   ├── base.css              # Design tokens, tipografia, resets e utilitários
-│   ├── layout.css            # Header, drawer, trilho de capítulos, progresso e footer
-│   ├── components.css        # Abas, steppers, cards, mockups, lightbox, slider
-│   ├── sections.css          # Hub central de importação das seções
-│   ├── decor.css             # Ilustrações botânicas vetoriais em segundo plano
-│   └── sections/             # Módulos de CSS leves divididos por capítulo
-├── js/
-│   ├── main.js               # Entrypoint modular ES6 (orquestrador principal)
-│   └── modules/              # Módulos desacoplados com responsabilidade única (SRP)
-│       ├── toast.js          # Notificações e feedback
-│       ├── navigation.js     # Scroll spy, progresso, header e drawer
-│       ├── animations.js     # Revelações, rotator e contadores
-│       ├── tabs.js           # Abas acessíveis WAI-ARIA
-│       ├── stepper.js        # Passo a passo de fluxos
-│       ├── swatches.js       # Cópia de cores da paleta
-│       ├── figmaLoader.js    # Carregamento sob demanda do Figma
-│       ├── tourLightbox.js   # Tour de telas e modal Lightbox
-│       └── gardenLevel.js    # Simulador do nível do jardim
-└── assets/
-    ├── Apps/  Diagrams/  Logos/  Personas/  Photos/  Plants/  Tech/  Telas/
+├── index.html                   # Página principal com narrativa em 12 capítulos
+├── ARCHITECTURE.md              # Documentação detalhada dos padrões de arquitetura
+├── LICENSE                      # Licença de código aberto MIT
+├── README.md                    # Apresentação do projeto
+├── css/                         # Arquitetura de Estilos Modular (ITCSS)
+│   ├── base.css                 # Tokens de cor, tipografia oficial e resets
+│   ├── layout.css               # Header fixo, drawer modal e trilho de leitura
+│   ├── components.css           # Abas WAI-ARIA, steppers, lightbox e cards
+│   ├── decor.css                # Ilustrações botânicas vetoriais em background
+│   ├── sections.css             # Hub central de importação das seções
+│   └── sections/                # Módulos de CSS divididos por capítulo
+│       ├── 00-hero.css          # Hero banner e estrutura base
+│       ├── 01-discovery.css     # Resumo, Origem, Problema e Pesquisa
+│       ├── 02-architecture.css  # Definição e Arquitetura da Informação
+│       ├── 03-design-system.css # Design System, Cores e Tipografia
+│       ├── 04-app-tour.css      # Protótipo Figma e Tour do App Real
+│       └── 05-engineering.css   # Engenharia, Resultados e Responsivo
+├── js/                          # Arquitetura Modular ES6
+│   ├── main.js                  # Orquestrador de inicialização de módulos
+│   └── modules/                 # Módulos de responsabilidade única (SRP)
+│       ├── animations.js        # Revelações ao rolar e contadores animados
+│       ├── figmaLoader.js       # Carregamento sob demanda do Figma
+│       ├── gardenLevel.js       # Simulador do nível do jardim
+│       ├── navigation.js        # Scroll spy, progresso e drawer acessível
+│       ├── stepper.js           # Passo a passo de fluxos
+│       ├── swatches.js          # Cópia de cores da paleta para o clipboard
+│       ├── tabs.js              # Abas acessíveis WAI-ARIA
+│       ├── toast.js             # Notificações flutuantes
+│       └── tourLightbox.js      # Tour de telas e modal Lightbox
+└── assets/                      # Mídias e recursos otimizados
+    ├── Apps/                    # Benchmarking de concorrentes
+    ├── Diagrams/                # Diagramas de arquitetura e fluxos
+    ├── Logos/                   # Logotipos oficiais em alta resolução
+    ├── Personas/                # Personas da pesquisa
+    ├── Photos/                  # Fotografias editoriais
+    ├── Plants/                  # Imagens de espécies
+    ├── Tech/                    # Ícones de tecnologias
+    └── Telas/                   # Screenshots reais de alta fidelidade do app
 ```
 
 ---
 
 ## 🚀 Como Executar Localmente
 
-Você pode abrir o arquivo `index.html` diretamente em qualquer navegador moderno ou rodar um servidor estático local:
+Como o projeto utiliza **ES Modules nativos**, basta executar um servidor estático local:
 
 ```bash
-# Com Python 3
+# Opção 1: Com Python 3
 python3 -m http.server 3000
 
-# Ou com Node.js / npx serve
+# Opção 2: Com Node.js / npx serve
 npx serve .
 ```
 
-Acesse em seu navegador: `http://localhost:3000`
+Acesse em seu navegador: [`http://localhost:3000`](http://localhost:3000)
 
 ---
 
 ## 🔗 Links Oficiais
 
-- **Landing Page Oficial:** [https://botanika-landing.vercel.app/](https://botanika-landing.vercel.app/)
-- **Protótipo Interativo no Figma:** [Acessar no Figma](https://www.figma.com/proto/TRjfebqelT8vH3s0vg2pf5/BotaniKa?node-id=110-242&p=f&t=mo3gNKvEw3TaJxy9-1&scaling=scale-down&content-scaling=fixed&page-id=110%3A235&starting-point-node-id=110%3A239&show-proto-sidebar=1)
+- 🌸 **Landing Page Oficial:** [botanika-landing.vercel.app](https://botanika-landing.vercel.app/)
+- 🎨 **Protótipo Interativo no Figma:** [Acessar no Figma](https://www.figma.com/proto/TRjfebqelT8vH3s0vg2pf5/BotaniKa?node-id=110-242&p=f&t=mo3gNKvEw3TaJxy9-1&scaling=scale-down&content-scaling=fixed&page-id=110%3A235&starting-point-node-id=110%3A239&show-proto-sidebar=1)
 
 ---
 
@@ -78,5 +168,7 @@ Este projeto está sob a licença [MIT](LICENSE).
 
 ---
 
-**Autoria:** estudo de caso por Nicole Oliveira Gonçalves · app por Nicole e Stela Montenegro
-*Cultive seu próprio ritmo ✿&#xFE0E;*
+<div align="center">
+  <sub>Feito com carinho para plantas, pessoas e pets ✿&#xFE0E;</sub><br>
+  <sub>© 2026 botâniKa · Cultive seu próprio ritmo</sub>
+</div>
